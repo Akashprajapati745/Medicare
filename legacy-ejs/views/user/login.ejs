@@ -1,0 +1,91 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="user-auth">
+
+    <div class="user-auth-card">
+
+        <div class="user-auth-header">
+
+            <div class="user-auth-icon">
+                <i class="fa-solid fa-right-to-bracket"></i>
+            </div>
+
+            <h2>Welcome Back</h2>
+
+            <p>
+                Login to your MEDICARE account
+            </p>
+
+        </div>
+
+
+        <form
+            action="/medicare/user/login"
+            method="POST"
+            class="user-auth-form needs-validation"
+            novalidate
+        >
+
+            <!-- EMAIL -->
+
+            <div class="user-form-group">
+
+                <label for="username">
+                    Username
+                </label>
+
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    class="form-control"
+                    placeholder="Enter username"
+                    required
+                >
+                <div class="invalid-feedback">Please enter your username.</div>
+            </div>
+
+
+            <!-- PASSWORD -->
+
+            <div class="user-form-group">
+
+                <label for="password">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    class="form-control"
+                    placeholder="Enter password"
+                    required
+                >
+                <div class="invalid-feedback">Please enter your password.</div>
+            </div>
+
+
+            <button
+                type="submit"
+                class="user-auth-btn"
+            >
+                Login
+            </button>
+
+        </form>
+
+
+        <div class="user-auth-footer">
+
+            <span>Don't have an account?</span>
+
+            <a href="/medicare/user/signup">
+                Create Account
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

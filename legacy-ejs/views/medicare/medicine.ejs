@@ -1,0 +1,1703 @@
+<% layout("layouts/boilerplate") %>
+    
+
+
+    <!-- =================================
+         MEDICINE DETAILS PAGE
+    ================================== -->
+
+    <div class="medicine-details-page">
+
+        <div class="med-container">
+
+
+            <!-- =================================
+                 BREADCRUMB
+            ================================== -->
+
+            <div class="medicine-breadcrumb">
+
+                <a href="/medicare">
+                    MEDICARE
+                </a>
+
+                <i
+                    class="fa-solid fa-chevron-right"
+                ></i>
+
+                <span>
+                    Medicine Details
+                </span>
+
+            </div>
+
+
+
+            <!-- =================================
+                 MEDICINE HEADER
+            ================================== -->
+
+            <div class="medicine-details-header">
+
+                <div>
+
+
+                    <!-- Medicine Type -->
+
+                    <span
+                        class="
+                            medicine-type-badge
+                            <%= type === 'alternative'
+                                ? 'alternative'
+                                : 'original' %>
+                        "
+                    >
+
+                        <i
+                            class="fa-solid fa-pills"
+                        ></i>
+
+                        <%= type === "alternative"
+                            ? "Alternative Medicine"
+                            : "Original Medicine" %>
+
+                    </span>
+
+
+                    <!-- Medicine Name -->
+
+                    <h1>
+                        <%= original.name %>
+                    </h1>
+
+
+                    <!-- Manufacturer -->
+
+                    <p>
+
+                        Manufactured by
+
+                        <strong>
+                            <%= original.manufacturer_name || "N/A" %>
+                        </strong>
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="medicine-ai-section">
+
+                <button
+                    type="button"
+                    class="medicine-ai-btn"
+                    id="askMedicineAI"
+                >
+                    <i class="fa-solid fa-robot"></i>
+                    Ask AI About This Medicine
+                </button>
+            
+                <div
+                    id="medicineAIResult"
+                    class="medicine-ai-result"
+                    style="display: none;"
+                ></div>
+            
+            </div>
+
+
+            <!-- =================================
+                 DETAILS GRID
+            ================================== -->
+
+            <div class="medicine-details-grid">
+
+
+                <!-- =================================
+                     LEFT SIDE
+                ================================== -->
+
+                <div class="medicine-info-card">
+
+
+                    <!-- Card Heading -->
+
+                    <div class="info-card-title">
+
+                        <i
+                            class="fa-solid fa-circle-info"
+                        ></i>
+
+                        Medicine Information
+
+                    </div>
+
+
+
+                    <!-- =================================
+                         COMPOSITION
+                    ================================== -->
+
+                    <div class="composition-box">
+
+                        <span class="composition-box-label">
+
+                            Composition
+
+                        </span>
+
+
+                        <div class="composition-box-value">
+
+                            <%= original.short_composition1 || "Not available" %>
+
+
+                            <% if (original.short_composition2) { %>
+
+                                +
+
+                                <%= original.short_composition2 %>
+
+                            <% } %>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- =================================
+                         DESCRIPTION
+                    ================================== -->
+
+                    <% if (original.medicine_desc) { %>
+
+                        <div class="medicine-description">
+
+                            <h2>
+                                Description
+                            </h2>
+
+
+                            <p>
+                                <%= original.medicine_desc %>
+                            </p>
+
+                        </div>
+
+                    <% } %>
+
+
+
+                    <!-- =================================
+                         SIDE EFFECTS
+                    ================================== -->
+
+                   <% if (original.side_effects) { %>
+
+    <div class="side-effects-box">
+
+        <h3>
+
+            <i class="fa-solid fa-triangle-exclamation"></i>
+
+            Side Effects
+
+        </h3>
+
+
+        <div class="side-effects-list">
+
+            <% 
+                const sideEffects = original.side_effects
+                    .split(",")
+                    .map(effect => effect.trim())
+                    .filter(effect => effect);
+            %>
+
+
+            <% sideEffects.forEach((effect) => { %>
+
+                <div class="side-effect-item">
+
+                    <i class="fa-solid fa-circle-exclamation"></i>
+
+                    <span>
+
+                        <%= effect %>
+
+                    </span>
+
+                </div>
+
+            <% }) %>
+
+        </div>
+
+    </div>
+
+<% } %>
+
+
+                </div>
+
+
+                <!-- =================================
+                     RIGHT SIDE - PRICE CARD
+                ================================== -->
+
+                <aside class="medicine-price-card">
+
+
+                    <!-- Price Label -->
+
+                    <span class="price-card-label">
+
+                        Medicine Price
+
+                    </span>
+
+
+                    <!-- Price -->
+
+                    <div class="medicine-big-price">
+
+                        ₹<%= original.price || "N/A" %>
+
+                    </div>
+
+
+                    <!-- Manufacturer -->
+
+                    <p class="price-card-manufacturer">
+
+                        <%= original.manufacturer_name || "Manufacturer not available" %>
+
+                    </p>
+
+
+                    <div class="price-divider"></div>
+
+
+
+                    <!-- Medicine Type -->
+
+                    <div class="price-card-item">
+
+                        <span>
+                            Type
+                        </span>
+
+                        <strong>
+
+                            <%= type === "alternative"
+                                ? "Alternative"
+                                : "Original" %>
+
+                        </strong>
+
+                    </div>
+
+
+
+                    <!-- Pack Size -->
+
+                    <div class="price-card-item">
+
+                        <span>
+                            Pack Size
+                        </span>
+
+                        <strong>
+
+                            <%= original.pack_size_label
+                                || "N/A" %>
+
+                        </strong>
+
+                    </div>
+
+
+
+                    <!-- Composition -->
+
+                    <div class="price-card-item">
+
+                        <span>
+                            Composition
+                        </span>
+
+                        <strong>
+
+                            <%= original.short_composition1
+                                || "N/A" %>
+
+                        </strong>
+
+                    </div>
+
+
+
+                    <!-- =================================
+                         FIND NEARBY PHARMACIES BUTTON
+                    ================================== -->
+
+                    <div class="nearby-pharmacy-section">
+
+                        <button
+                            type="button"
+                            id="findPharmacies"
+                            class="find-pharmacy-btn"
+                        >
+
+                            <i
+                                class="fa-solid fa-location-dot"
+                            ></i>
+
+                            Find Nearby Pharmacies
+
+                        </button>
+
+                    </div>
+
+
+                </aside>
+
+
+            </div>
+
+
+
+            <!-- =================================
+                 NEARBY PHARMACIES
+            ================================== -->
+
+            <section
+                class="nearby-pharmacies-section"
+                id="pharmacySection"
+            >
+
+
+                <!-- Section Header -->
+
+                <div class="pharmacy-section-header">
+
+                    <div>
+
+                        <span class="section-eyebrow">
+
+                            MEDICARE LOCATION
+
+                        </span>
+
+
+                        <h2>
+
+                            Nearby Pharmacies
+
+                        </h2>
+
+
+                        <p>
+
+                            Looking for
+
+                            <strong>
+                                <%= original.name %>
+                            </strong>
+
+                            near your current location.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Pharmacy Results -->
+
+                <div
+                    id="pharmacyResults"
+                    class="pharmacy-results"
+                >
+
+                </div>
+
+
+            </section>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =================================
+         PHARMACY JAVASCRIPT
+    ================================== -->
+
+    <script>
+
+
+        // =====================================
+        // GET HTML ELEMENTS
+        // =====================================
+
+        const pharmacySection =
+            document.getElementById(
+                "pharmacySection"
+            );
+
+
+        const button =
+            document.getElementById(
+                "findPharmacies"
+            );
+
+
+        const results =
+            document.getElementById(
+                "pharmacyResults"
+            );
+
+
+
+        // =====================================
+        // CURRENT MEDICINE
+        // =====================================
+
+        const medicineName =
+            <%- JSON.stringify(original.name) %>;
+
+            function escapeHTML(text) {
+
+            return text
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+
+            }
+
+
+                function formatAIResponse(text) {
+
+                    let formatted =
+                        escapeHTML(text);
+                                
+                                
+                    // Numbered headings FIRST
+                    formatted =
+                        formatted.replace(
+                            /(^|\n)\s*(\d+)\.\s+\*\*(.*?)\*\*(?=\n|$)/g,
+                            '$1<div class="ai-section-heading">$2. $3</div>'
+                        );
+                                
+                                
+                    // Normal numbered headings
+                    formatted =
+                        formatted.replace(
+                            /(^|\n)\s*(\d+)\.\s+(.*?)(?=\n|$)/g,
+                            '$1<div class="ai-section-heading">$2. $3</div>'
+                        );
+                                
+                                
+                    // Bold text
+                    formatted =
+                        formatted.replace(
+                            /\*\*(.*?)\*\*/g,
+                            "<strong>$1</strong>"
+                        );
+                                
+                                
+                    // Bullet points
+                    formatted =
+                        formatted.replace(
+                            /(^|\n)\s*-\s+(.*?)(?=\n|$)/g,
+                            "$1<div class=\"ai-bullet\">• $2</div>"
+                        );
+                                
+                                
+                    // Line breaks
+                    formatted =
+                        formatted.replace(
+                            /\n/g,
+                            "<br>"
+                        );
+                                
+                                
+                    return formatted;
+                }
+
+        // =====================================
+        // AI MEDICINE ASSISTANT
+        // =====================================
+
+        const askMedicineAI =
+            document.getElementById(
+                "askMedicineAI"
+            );
+
+        const medicineAIResult =
+            document.getElementById(
+                "medicineAIResult"
+            );
+
+        if (
+            askMedicineAI &&
+            medicineAIResult
+        ) {
+        
+            askMedicineAI.addEventListener(
+                "click",
+                async () => {
+                
+                    askMedicineAI.disabled = true;
+                
+                    askMedicineAI.innerHTML = `
+                        <i class="fa-solid fa-spinner fa-spin"></i>
+                        AI is thinking...
+                    `;
+                
+                    medicineAIResult.style.display =
+                        "block";
+                
+                    medicineAIResult.textContent =
+                        "Getting medicine information...";
+                
+                    try {
+                    
+                        const response =
+                            await fetch(
+                                `/medicare/ai/${encodeURIComponent(
+                                    medicineName
+                                )}`
+                            );
+                    
+                        const data =
+                            await response.json();
+                    
+                        if (
+                            !response.ok ||
+                            !data.success
+                        ) {
+                            throw new Error(
+                                data.message ||
+                                "Unable to get AI response."
+                            );
+                        }
+                    
+                        medicineAIResult.innerHTML = formatAIResponse(data.answer);
+                    
+                    } catch (error) {
+                    
+                        console.error(
+                            "AI request error:",
+                            error
+                        );
+                    
+                        medicineAIResult.textContent =
+                            "Unable to get AI information right now. Please try again later.";
+                    
+                    } finally {
+                    
+                        askMedicineAI.disabled =
+                            false;
+                    
+                        askMedicineAI.innerHTML = `
+                            <i class="fa-solid fa-robot"></i>
+                            Ask AI About This Medicine
+                        `;
+                    
+                    }
+                
+                }
+            );
+            
+        }
+
+
+
+        // =====================================
+        // CALCULATE DISTANCE
+        // =====================================
+
+        function calculateDistance(
+
+            lat1,
+            lon1,
+            lat2,
+            lon2
+
+        ) {
+
+
+            const R = 6371;
+
+
+            const dLat =
+
+                (lat2 - lat1)
+
+                *
+
+                Math.PI
+
+                /
+
+                180;
+
+
+            const dLon =
+
+                (lon2 - lon1)
+
+                *
+
+                Math.PI
+
+                /
+
+                180;
+
+
+            const a =
+
+
+                Math.sin(dLat / 2)
+
+                *
+
+                Math.sin(dLat / 2)
+
+
+                +
+
+
+                Math.cos(
+
+                    lat1
+
+                    *
+
+                    Math.PI
+
+                    /
+
+                    180
+
+                )
+
+
+                *
+
+
+                Math.cos(
+
+                    lat2
+
+                    *
+
+                    Math.PI
+
+                    /
+
+                    180
+
+                )
+
+
+                *
+
+
+                Math.sin(dLon / 2)
+
+                *
+
+                Math.sin(dLon / 2);
+
+
+
+            const c =
+
+                2
+
+                *
+
+                Math.atan2(
+
+                    Math.sqrt(a),
+
+                    Math.sqrt(1 - a)
+
+                );
+
+
+
+            return R * c;
+
+        }
+
+
+
+        // =====================================
+        // FIND PHARMACIES
+        // =====================================
+
+        button.addEventListener(
+
+            "click",
+
+            () => {
+
+
+                // =================================
+                // CHECK GEOLOCATION
+                // =================================
+
+                if (!navigator.geolocation) {
+
+
+                    pharmacySection.style.display =
+                        "block";
+
+
+                    results.innerHTML = `
+
+                        <div class="pharmacy-error">
+
+                            <i
+                                class="fa-solid fa-location-crosshairs"
+                            ></i>
+
+                            <h3>
+                                Location not supported
+                            </h3>
+
+                            <p>
+                                Your browser does not support
+                                location services.
+                            </p>
+
+                        </div>
+
+                    `;
+
+
+                    return;
+
+                }
+
+
+
+                // =================================
+                // SHOW PHARMACY SECTION
+                // =================================
+
+                pharmacySection.style.display =
+                    "block";
+
+
+                // Scroll down to results
+
+                pharmacySection.scrollIntoView({
+
+                    behavior: "smooth",
+
+                    block: "start"
+
+                });
+
+
+
+                // =================================
+                // DISABLE BUTTON
+                // =================================
+
+                button.disabled =
+                    true;
+
+
+                button.innerHTML = `
+
+                    <i
+                        class="fa-solid fa-spinner fa-spin"
+                    ></i>
+
+                    Finding Pharmacies...
+
+                `;
+
+
+
+                // =================================
+                // SHOW LOADING
+                // =================================
+
+                results.innerHTML = `
+
+                    <div class="pharmacy-loading">
+
+                        <i
+                            class="fa-solid fa-spinner fa-spin"
+                        ></i>
+
+                        <p>
+                            Finding nearby pharmacies...
+                        </p>
+
+                    </div>
+
+                `;
+
+
+
+                // =================================
+                // GET USER LOCATION
+                // =================================
+
+                navigator.geolocation.getCurrentPosition(
+
+
+                    // =================================
+                    // SUCCESS
+                    // =================================
+
+                    async (position) => {
+
+
+                        const lat =
+                            position.coords.latitude;
+
+
+                        const lng =
+                            position.coords.longitude;
+
+
+
+                        try {
+
+
+                            // =================================
+                            // CALL BACKEND
+                            // =================================
+
+                            const response =
+                                await fetch(
+
+                                    `/medicare/location/nearby?lat=${lat}&lng=${lng}&medicine=${encodeURIComponent(medicineName)}`
+
+                                );
+
+
+
+                            // =================================
+                            // CONVERT RESPONSE TO JSON
+                            // =================================
+
+                            const data =
+                                await response.json();
+
+
+
+                            // =================================
+                            // CHECK RESPONSE ERROR
+                            // =================================
+
+                            if (!response.ok) {
+
+                                throw new Error(
+
+                                    data.error
+
+                                    ||
+
+                                    "Unable to find pharmacies"
+
+                                );
+
+                            }
+
+
+
+                            if (data.error) {
+
+                                throw new Error(
+                                    data.error
+                                );
+
+                            }
+
+
+
+                            // =================================
+                            // CHECK PHARMACIES
+                            // =================================
+
+                            if (
+
+                                !data.pharmacies
+
+                                ||
+
+                                data.pharmacies.length === 0
+
+                            ) {
+
+
+                                results.innerHTML = `
+
+                                    <div class="no-pharmacies">
+
+                                        <i
+                                            class="fa-solid fa-store-slash"
+                                        ></i>
+
+                                        <h3>
+                                            No pharmacies found
+                                        </h3>
+
+                                        <p>
+                                            We couldn't find nearby
+                                            pharmacies.
+                                        </p>
+
+                                    </div>
+
+                                `;
+
+
+                                return;
+
+                            }
+
+
+
+                            // =================================
+                            // ADD DISTANCE
+                            // =================================
+
+                            const pharmacies =
+
+                                data.pharmacies
+
+                                .map(
+
+                                    (pharmacy) => {
+
+
+                                        const pharmacyLat =
+
+                                            Number(
+                                                pharmacy.latitude
+                                            );
+
+
+                                        const pharmacyLng =
+
+                                            Number(
+                                                pharmacy.longitude
+                                            );
+
+
+                                        // Skip invalid coordinates
+
+                                        if (
+
+                                            !Number.isFinite(
+                                                pharmacyLat
+                                            )
+
+                                            ||
+
+                                            !Number.isFinite(
+                                                pharmacyLng
+                                            )
+
+                                        ) {
+
+                                            return null;
+
+                                        }
+
+
+                                        const distance =
+
+                                            calculateDistance(
+
+                                                lat,
+                                                lng,
+
+                                                pharmacyLat,
+                                                pharmacyLng
+
+                                            );
+
+
+                                        return {
+
+                                            ...pharmacy,
+
+                                            distance
+
+                                        };
+
+                                    }
+
+                                )
+
+                                .filter(
+
+                                    (pharmacy) =>
+                                        pharmacy !== null
+
+                                );
+
+
+
+                            // =================================
+                            // SORT BY DISTANCE
+                            // =================================
+
+                            pharmacies.sort(
+
+                                (a, b) =>
+
+                                    a.distance
+
+                                    -
+
+                                    b.distance
+
+                            );
+
+
+
+                            // =================================
+                            // CLEAR RESULTS
+                            // =================================
+
+                            results.innerHTML =
+                                "";
+
+
+
+                            // =================================
+                            // SHOW SUMMARY
+                            // =================================
+
+                            const summary =
+
+                                document.createElement(
+                                    "div"
+                                );
+
+
+                            summary.className =
+
+                                "pharmacy-result-summary";
+
+
+
+                            summary.innerHTML = `
+
+                                <div>
+
+                                    <span class="section-eyebrow">
+
+                                        SEARCHING NEARBY
+
+                                    </span>
+
+
+                                    <h3>
+
+                                        Pharmacies near you
+
+                                    </h3>
+
+
+                                    <p>
+
+                                        Looking for:
+
+                                        <strong>
+
+                                            ${medicineName}
+
+                                        </strong>
+
+                                    </p>
+
+
+                                    <p class="pharmacy-count">
+
+                                        <i
+                                            class="fa-solid fa-circle-check"
+                                        ></i>
+
+                                        ${pharmacies.length}
+
+                                        pharmacies found near you
+
+                                    </p>
+
+                                </div>
+
+
+                                <div class="availability-warning">
+
+                                    <i
+                                        class="fa-solid fa-circle-exclamation"
+                                    ></i>
+
+                                    Stock availability is not verified
+
+                                </div>
+
+                            `;
+
+
+
+                            results.appendChild(
+                                summary
+                            );
+
+
+
+                            // =================================
+                            // CREATE PHARMACY CARDS
+                            // =================================
+
+                            pharmacies.forEach(
+
+                                (pharmacy) => {
+
+
+                                    const card =
+
+                                        document.createElement(
+                                            "div"
+                                        );
+
+
+                                    card.className =
+                                        "pharmacy-card";
+
+
+
+                                    // =================================
+                                    // MAP URL
+                                    // =================================
+
+                                    const mapUrl =
+
+                                        `https://www.openstreetmap.org/?mlat=${pharmacy.latitude}&mlon=${pharmacy.longitude}#map=18/${pharmacy.latitude}/${pharmacy.longitude}`;
+
+
+
+                                    // =================================
+                                    // DIRECTIONS URL
+                                    // =================================
+
+                                    const directionsUrl =
+
+                                        `https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route=${lat}%2C${lng}%3B${pharmacy.latitude}%2C${pharmacy.longitude}`;
+
+
+
+                                    // =================================
+                                    // DISTANCE TEXT
+                                    // =================================
+
+                                    let distanceText;
+
+
+                                    if (
+
+                                        pharmacy.distance < 1
+
+                                    ) {
+
+
+                                        distanceText =
+
+                                            `${Math.round(
+
+                                                pharmacy.distance
+                                                *
+                                                1000
+
+                                            )} m away`;
+
+                                    }
+
+
+                                    else {
+
+
+                                        distanceText =
+
+                                            `${pharmacy.distance.toFixed(
+                                                1
+                                            )} km away`;
+
+                                    }
+
+
+
+                                    // =================================
+                                    // ADDRESS
+                                    // =================================
+
+                                    const address =
+
+                                        pharmacy.address
+
+                                        &&
+
+                                        pharmacy.address !==
+                                        "Address not available"
+
+                                            ?
+
+                                            pharmacy.address
+
+                                            :
+
+                                            "Address not available";
+
+
+
+                                    const city =
+
+                                        pharmacy.city
+
+                                        ||
+
+                                        "";
+
+
+
+                                    // =================================
+                                    // PHONE BUTTON
+                                    // =================================
+
+                                    const phoneButton =
+
+                                        pharmacy.phone
+
+                                            ?
+
+                                            `
+
+                                                <a
+
+                                                    href="tel:${pharmacy.phone}"
+
+                                                    class="
+                                                        pharmacy-action
+                                                        call-btn
+                                                    "
+
+                                                >
+
+                                                    <i
+                                                        class="
+                                                            fa-solid
+                                                            fa-phone
+                                                        "
+                                                    ></i>
+
+                                                    Call
+
+                                                </a>
+
+                                            `
+
+                                            :
+
+                                            "";
+
+
+
+                                    // =================================
+                                    // PHARMACY CARD
+                                    // =================================
+
+                                    card.innerHTML = `
+
+
+                                        <div class="pharmacy-card-icon">
+
+                                            <i
+                                                class="
+                                                    fa-solid
+                                                    fa-prescription-bottle-medical
+                                                "
+                                            ></i>
+
+                                        </div>
+
+
+
+                                        <div class="pharmacy-card-content">
+
+
+                                            <h3>
+
+                                                ${pharmacy.name}
+
+                                            </h3>
+
+
+
+                                            <p class="pharmacy-address">
+
+                                                <i
+                                                    class="
+                                                        fa-solid
+                                                        fa-location-dot
+                                                    "
+                                                ></i>
+
+                                                ${address}
+
+                                            </p>
+
+
+
+                                            ${
+
+                                                city
+
+                                                    ?
+
+                                                    `
+
+                                                        <p
+                                                            class="
+                                                                pharmacy-city
+                                                            "
+                                                        >
+
+                                                            ${city}
+
+                                                        </p>
+
+                                                    `
+
+                                                    :
+
+                                                    ""
+
+                                            }
+
+
+
+                                            <!-- Distance -->
+
+                                            <div
+                                                class="
+                                                    pharmacy-distance
+                                                "
+                                            >
+
+                                                <i
+                                                    class="
+                                                        fa-solid
+                                                        fa-route
+                                                    "
+                                                ></i>
+
+                                                ${distanceText}
+
+                                            </div>
+
+
+
+                                            <!-- Availability -->
+
+                                            <div
+                                                class="
+                                                    availability-note
+                                                "
+                                            >
+
+                                                <i
+                                                    class="
+                                                        fa-solid
+                                                        fa-circle-exclamation
+                                                    "
+                                                ></i>
+
+                                                Medicine availability
+                                                not verified
+
+                                            </div>
+
+
+
+                                            <!-- Actions -->
+
+                                            <div
+                                                class="
+                                                    pharmacy-actions
+                                                "
+                                            >
+
+
+                                                <a
+
+                                                    href="${directionsUrl}"
+
+                                                    target="_blank"
+
+                                                    rel="
+                                                        noopener
+                                                        noreferrer
+                                                    "
+
+                                                    class="
+                                                        pharmacy-action
+                                                        direction-btn
+                                                    "
+
+                                                >
+
+                                                    <i
+                                                        class="
+                                                            fa-solid
+                                                            fa-diamond-turn-right
+                                                        "
+                                                    ></i>
+
+                                                    Directions
+
+                                                </a>
+
+
+
+                                                <a
+
+                                                    href="${mapUrl}"
+
+                                                    target="_blank"
+
+                                                    rel="
+                                                        noopener
+                                                        noreferrer
+                                                    "
+
+                                                    class="
+                                                        pharmacy-action
+                                                        map-btn
+                                                    "
+
+                                                >
+
+                                                    <i
+                                                        class="
+                                                            fa-solid
+                                                            fa-map
+                                                        "
+                                                    ></i>
+
+                                                    View Map
+
+                                                </a>
+
+
+
+                                                ${phoneButton}
+
+
+                                            </div>
+
+
+                                        </div>
+
+                                    `;
+
+
+
+                                    // =================================
+                                    // ADD CARD TO PAGE
+                                    // =================================
+
+                                    results.appendChild(
+                                        card
+                                    );
+
+
+                                }
+
+                            );
+
+
+                        }
+
+
+
+                        // =================================
+                        // ERROR
+                        // =================================
+
+                        catch (error) {
+
+
+                            console.error(
+
+                                "Pharmacy error:",
+
+                                error
+
+                            );
+
+
+
+                            results.innerHTML = `
+
+                                <div class="pharmacy-error">
+
+                                    <i
+                                        class="
+                                            fa-solid
+                                            fa-triangle-exclamation
+                                        "
+                                    ></i>
+
+
+                                    <h3>
+
+                                        Unable to find pharmacies
+
+                                    </h3>
+
+
+                                    <p>
+
+                                        ${error.message
+                                            ||
+                                            "Please try again later."}
+
+                                    </p>
+
+                                </div>
+
+                            `;
+
+                        }
+
+
+
+                        // =================================
+                        // ENABLE BUTTON
+                        // =================================
+
+                        finally {
+
+
+                            button.disabled =
+                                false;
+
+
+                            button.innerHTML = `
+
+                                <i
+                                    class="
+                                        fa-solid
+                                        fa-location-dot
+                                    "
+                                ></i>
+
+                                Find Nearby Pharmacies
+
+                            `;
+
+                        }
+
+
+                    },
+
+
+
+                    // =================================
+                    // LOCATION ERROR
+                    // =================================
+
+                    () => {
+
+
+                        button.disabled =
+                            false;
+
+
+                        button.innerHTML = `
+
+                            <i
+                                class="
+                                    fa-solid
+                                    fa-location-dot
+                                "
+                            ></i>
+
+                            Find Nearby Pharmacies
+
+                        `;
+
+
+
+                        results.innerHTML = `
+
+                            <div class="pharmacy-error">
+
+                                <i
+                                    class="
+                                        fa-solid
+                                        fa-location-crosshairs
+                                    "
+                                ></i>
+
+
+                                <h3>
+
+                                    Location access required
+
+                                </h3>
+
+
+                                <p>
+
+                                    Please allow location
+                                    access to find nearby
+                                    pharmacies.
+
+                                </p>
+
+                            </div>
+
+                        `;
+
+
+                    }
+
+
+                );
+
+
+            }
+
+        );
+
+
+        
+    </script>
+
+
+</body>

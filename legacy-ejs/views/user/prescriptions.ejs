@@ -1,0 +1,459 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="user-prescriptions-page">
+
+    <section class="prescriptions-header">
+
+        <span class="prescriptions-eyebrow">
+            MEDICARE
+        </span>
+
+        <h1>
+            My Prescriptions
+        </h1>
+
+        <p>
+            View your uploaded prescriptions and check their status.
+        </p>
+
+    </section>
+
+
+
+    <% if (prescriptions.length === 0) { %>
+
+        <section class="prescriptions-empty">
+
+            <div class="prescriptions-empty-icon">
+
+                <i class="fa-solid fa-file-prescription"></i>
+
+            </div>
+
+
+            <h2>
+                No prescriptions yet
+            </h2>
+
+
+            <p>
+                You have not uploaded any prescriptions yet.
+            </p>
+
+
+            <a
+                href="/medicare/user/prescription/new"
+                class="prescriptions-upload-btn"
+            >
+
+                <i class="fa-solid fa-upload"></i>
+
+                Upload Prescription
+
+            </a>
+
+        </section>
+
+
+    <% } else { %>
+
+
+        <section class="prescriptions-list">
+
+
+            <% prescriptions.forEach((prescription) => { %>
+
+
+                <div class="prescription-history-card">
+
+
+                    <!-- ICON -->
+
+                    <div class="prescription-history-icon">
+
+                        <i class="fa-solid fa-file-prescription"></i>
+
+                    </div>
+
+
+
+                    <!-- CONTENT -->
+
+                    <div class="prescription-history-content">
+
+
+                        <div class="prescription-history-top">
+
+                            <h3>
+                                Prescription
+                            </h3>
+
+
+
+                            <!-- OVERALL STATUS -->
+                            <% if (
+                                prescription.totalShops === 0
+                            ) { %>
+                            
+                                <span
+                                    class="prescription-status pending"
+                                >
+                                    No Medical Shops
+                                </span>
+                            
+                            
+                            <% } else if (
+                                prescription.responseCount === 0
+                            ) { %>
+                            
+                                <span
+                                    class="prescription-status pending"
+                                >
+                                    Pending Response
+                                </span>
+                            
+                            
+                            <% } else if (
+                                prescription.responseCount <
+                                prescription.totalShops
+                            ) { %>
+                            
+                                <span
+                                    class="prescription-status pending"
+                                >
+                                    <%= prescription.responseCount %>/<%= prescription.totalShops %>
+                                    Responses Received
+                                </span>
+                            
+                            
+                            <% } else { %>
+                            
+                                <span
+                                    class="prescription-status received"
+                                >
+                                    All Responses Received
+                                </span>
+                            
+                            <% } %>
+                        </div>
+
+
+
+                        <p>
+
+                            <i class="fa-solid fa-location-dot"></i>
+
+                            <%= prescription.location.city %>
+
+                        </p>
+
+
+
+                        <small>
+
+                            Uploaded on
+
+                            <%= new Date(
+                                prescription.createdAt
+                            ).toLocaleDateString("en-IN") %>
+
+                        </small>
+
+
+
+                        <!-- ================================= -->
+                        <!-- MEDICAL SHOP STATUS -->
+                        <!-- ================================= -->
+
+                        <% if (
+                            prescription.medicalShops &&
+                            prescription.medicalShops.length > 0
+                        ) { %>
+
+
+                            <div class="prescription-shop-status-list">
+
+                                <% prescription.medicalShops.forEach(
+                                    (shop) => {
+
+                                    const hasResponded =
+                                        prescription.respondedShopIds
+                                            .includes(
+                                                shop._id.toString()
+                                            );
+
+                                %>
+
+
+                                    <div
+                                        class="prescription-shop-status"
+                                    >
+
+
+                                        <div>
+
+                                            <i class="fa-solid fa-store"></i>
+
+                                            <strong>
+                                                <%= shop.shopName %>
+                                            </strong>
+
+                                            <small>
+                                                <%= shop.city %>
+                                            </small>
+
+                                        </div>
+
+
+
+                                        <% if (hasResponded) { %>
+
+                                            <span
+                                                class="shop-response-status received"
+                                            >
+
+                                                <i
+                                                    class="fa-solid fa-circle-check"
+                                                ></i>
+
+                                                Response Received
+
+                                            </span>
+
+
+                                        <% } else { %>
+
+                                            <span
+                                                class="shop-response-status pending"
+                                            >
+
+                                                <i
+                                                    class="fa-regular fa-clock"
+                                                ></i>
+
+                                                Pending Response
+
+                                            </span>
+
+                                        <% } %>
+
+
+                                    </div>
+
+
+                                <% }) %>
+
+                            </div>
+
+
+                        <% } %>
+
+
+                    </div>
+
+
+
+                    <!-- ACTIONS -->
+
+                    <div class="prescription-history-card-actions">
+
+
+                        <!-- VIEW -->
+
+                        <a
+                            href="/medicare/user/prescriptions/<%= prescription._id %>"
+                            class="prescription-history-view"
+                            title="View prescription"
+                        >
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </a>
+
+
+
+                        <!-- DELETE -->
+
+                        <button
+                            type="button"
+                            class="prescription-history-delete"
+                            title="Delete prescription"
+                            onclick="openDeleteModal('<%= prescription._id %>')"
+                        >
+
+                            <i class="fa-solid fa-trash"></i>
+
+                        </button>
+
+
+                    </div>
+
+
+                </div>
+
+
+            <% }) %>
+
+
+        </section>
+
+
+    <% } %>
+
+
+</div>
+
+
+
+<!-- =====================================================
+     DELETE CONFIRMATION MODAL
+===================================================== -->
+
+<div
+    id="deleteModal"
+    class="delete-modal-overlay"
+    onclick="closeDeleteModal(event)"
+>
+
+    <div
+        class="delete-modal-card"
+        onclick="event.stopPropagation()"
+    >
+
+        <div class="delete-modal-icon">
+
+            <i class="fa-solid fa-trash"></i>
+
+        </div>
+
+
+        <h2>
+            Delete Prescription?
+        </h2>
+
+
+        <p>
+            Are you sure you want to delete this prescription?
+        </p>
+
+
+        <span>
+            This will also remove it from medical shops.
+        </span>
+
+
+        <div class="delete-modal-actions">
+
+
+            <!-- CANCEL -->
+
+            <button
+                type="button"
+                class="delete-modal-cancel"
+                onclick="closeDeleteModal()"
+            >
+                Cancel
+            </button>
+
+
+
+            <!-- DELETE -->
+
+            <form
+                id="deletePrescriptionForm"
+                method="POST"
+            >
+
+                <button
+                    type="submit"
+                    class="delete-modal-confirm"
+                >
+
+                    <i class="fa-solid fa-trash"></i>
+
+                    Delete
+
+                </button>
+
+            </form>
+
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+    function openDeleteModal(
+        prescriptionId
+    ) {
+
+        const modal =
+            document.getElementById(
+                "deleteModal"
+            );
+
+
+        const form =
+            document.getElementById(
+                "deletePrescriptionForm"
+            );
+
+
+        form.action =
+            "/medicare/user/prescriptions/"
+            + prescriptionId
+            + "/delete";
+
+
+        modal.classList.add(
+            "active"
+        );
+
+
+        document.body.classList.add(
+            "modal-open"
+        );
+
+    }
+
+
+
+    function closeDeleteModal(
+        event
+    ) {
+
+        if (
+            event &&
+            event.target &&
+            event.target.id !==
+                "deleteModal"
+        ) {
+
+            return;
+
+        }
+
+
+        const modal =
+            document.getElementById(
+                "deleteModal"
+            );
+
+
+        modal.classList.remove(
+            "active"
+        );
+
+
+        document.body.classList.remove(
+            "modal-open"
+        );
+
+    }
+
+</script>

@@ -1,0 +1,255 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="shop-prescriptions-page">
+
+    <!-- HEADER -->
+    <section class="shop-prescriptions-header">
+
+        <div>
+
+            <p class="shop-prescriptions-eyebrow">
+                MEDICARE
+            </p>
+
+            <h1>
+                Prescription Requests
+            </h1>
+
+            <p>
+                View prescription requests received
+                from users in your city.
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- REQUESTS -->
+    <section class="shop-prescriptions-section">
+
+        <% if (prescriptions.length === 0) { %>
+
+            <div class="shop-prescriptions-empty">
+
+                <div class="shop-empty-icon">
+                    <i class="fa-regular fa-file-lines"></i>
+                </div>
+
+
+                <h2>
+                    No Prescription Requests
+                </h2>
+
+
+                <p>
+                    There are no prescription requests
+                    available for your medical shop right now.
+                </p>
+
+            </div>
+
+
+        <% } else { %>
+
+
+            <div class="shop-prescription-grid">
+
+
+                <% prescriptions.forEach((prescription) => { %>
+
+
+                    <div class="shop-prescription-card">
+
+
+                        <!-- CARD HEADER -->
+
+                        <div class="shop-prescription-card-top">
+
+                            <div class="shop-prescription-icon">
+
+                                <i class="fa-solid fa-file-prescription"></i>
+
+                            </div>
+
+
+                            <div>
+
+                                <h3>
+                                    Prescription Request
+                                </h3>
+
+
+                                <p>
+                                    <%= prescription.location.city %>
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- USER INFO -->
+
+                        <div class="shop-prescription-info">
+
+
+                            <div class="shop-prescription-info-row">
+
+                                <span>
+
+                                    <i class="fa-regular fa-user"></i>
+
+                                    User
+
+                                </span>
+
+
+                                <strong>
+
+                                    <%= prescription.user.username %>
+
+                                </strong>
+
+                            </div>
+
+
+
+                            <div class="shop-prescription-info-row">
+
+                                <span>
+
+                                    <i class="fa-regular fa-envelope"></i>
+
+                                    Email
+
+                                </span>
+
+
+                                <strong>
+
+                                    <%= prescription.user.email %>
+
+                                </strong>
+
+                            </div>
+
+
+
+                            <div class="shop-prescription-info-row">
+
+                                <span>
+
+                                    <i class="fa-solid fa-location-dot"></i>
+
+                                    City
+
+                                </span>
+
+
+                                <strong>
+
+                                    <%= prescription.location.city %>
+
+                                </strong>
+
+                            </div>
+
+
+
+                            <div class="shop-prescription-info-row">
+
+                                <span>
+
+                                    <i class="fa-regular fa-clock"></i>
+
+                                    Requested
+
+                                </span>
+
+
+                                <strong>
+
+                                    <%= new Date(
+                                        prescription.createdAt
+                                    ).toLocaleDateString("en-IN") %>
+
+                                </strong>
+
+                            </div>
+
+
+                        </div>
+
+
+
+                        <!-- STATUS -->
+
+                        <div class="shop-prescription-status">
+
+
+                            <% if (prescription.hasResponded) { %>
+
+                                <span class="shop-status received">
+
+                                    <i class="fa-solid fa-circle-check"></i>
+
+                                    Response Received
+
+                                </span>
+
+
+                            <% } else { %>
+
+                                <span class="shop-status pending">
+
+                                    <i class="fa-regular fa-clock"></i>
+
+                                    Pending Response
+
+                                </span>
+
+                            <% } %>
+
+
+                        </div>
+
+
+
+                        <!-- ACTION -->
+
+                        <div class="shop-prescription-card-bottom">
+
+
+                            <a
+                                href="/medicare/medical-shop/prescriptions/<%= prescription._id %>"
+                                class="shop-view-prescription-btn"
+                            >
+
+                                View Prescription
+
+                                <i class="fa-solid fa-arrow-right"></i>
+
+                            </a>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                <% }); %>
+
+
+            </div>
+
+
+        <% } %>
+
+
+    </section>
+
+</div>

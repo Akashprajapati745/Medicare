@@ -1,0 +1,80 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="medical-shop-auth">
+
+    <div class="medical-shop-auth-card">
+
+        <div class="medical-shop-auth-header">
+
+            <div class="medical-shop-auth-icon">
+                <i class="fa-solid fa-user-shield"></i>
+            </div>
+
+            <h2>Admin Login</h2>
+
+            <p>
+                Login to manage medical shop verification
+            </p>
+
+        </div>
+
+
+        <form
+            action="/medicare/admin/login"
+            method="POST"
+            class="medical-shop-auth-form"
+        >
+
+            <!-- USERNAME -->
+
+            <div class="medical-shop-form-group">
+
+                <label for="username">
+                    Admin Username
+                </label>
+
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Enter admin username"
+                    required
+                >
+
+            </div>
+
+
+            <!-- PASSWORD -->
+
+            <div class="medical-shop-form-group">
+
+                <label for="password">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter admin password"
+                    required
+                >
+
+            </div>
+
+
+            <!-- LOGIN BUTTON -->
+
+            <button
+                type="submit"
+                class="medical-shop-auth-btn"
+            >
+                <i class="fa-solid fa-right-to-bracket"></i>
+                Login as Admin
+            </button>
+
+        </form>
+
+    </div>
+
+</div>

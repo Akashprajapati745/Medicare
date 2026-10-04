@@ -1,0 +1,818 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="shop-prescription-request-page">
+
+    <!-- ================================= -->
+    <!-- HEADER -->
+    <!-- ================================= -->
+
+    <section class="shop-request-header">
+
+        <a
+            href="/medicare/medical-shop/prescriptions"
+            class="shop-request-back"
+        >
+            <i class="fa-solid fa-arrow-left"></i>
+            Back to Requests
+        </a>
+
+
+        <p class="shop-request-eyebrow">
+            PRESCRIPTION REQUEST
+        </p>
+
+
+        <h1>
+            Review Prescription
+        </h1>
+
+
+        <p>
+            Check the prescription image and enter the medicines
+            that your medical shop can provide.
+        </p>
+
+    </section>
+
+
+
+    <!-- ================================= -->
+    <!-- REQUEST INFO -->
+    <!-- ================================= -->
+
+    <section class="shop-request-info-card">
+
+        <div class="shop-request-info-item">
+
+            <span>
+                <i class="fa-regular fa-user"></i>
+                User
+            </span>
+
+            <strong>
+                <%= prescription.user
+    ? prescription.user.username
+    : "User unavailable" %>
+            </strong>
+
+        </div>
+
+
+        <div class="shop-request-info-item">
+
+            <span>
+                <i class="fa-regular fa-envelope"></i>
+                Email
+            </span>
+
+            <strong>
+                <%= prescription.user
+    ? prescription.user.email
+    : "Email unavailable" %>
+            </strong>
+
+        </div>
+
+
+        <div class="shop-request-info-item">
+
+            <span>
+                <i class="fa-solid fa-location-dot"></i>
+                City
+            </span>
+
+            <strong>
+                <%= prescription.location.city %>
+            </strong>
+
+        </div>
+
+
+        <div class="shop-request-info-item">
+
+            <span>
+                <i class="fa-regular fa-calendar"></i>
+                Requested On
+            </span>
+
+            <strong>
+                <%= new Date(
+                    prescription.createdAt
+                ).toLocaleDateString("en-IN") %>
+            </strong>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================================= -->
+    <!-- PRESCRIPTION IMAGE -->
+    <!-- ================================= -->
+
+    <section class="shop-prescription-image-card">
+
+        <div class="shop-section-heading">
+
+            <div>
+
+                <p>
+                    PRESCRIPTION IMAGE
+                </p>
+
+                <h2>
+                    View Prescription
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="shop-prescription-image-wrapper">
+
+            <img
+                src="<%= prescription.prescriptionImage %>"
+                alt="Prescription"
+                class="shop-prescription-full-image"
+            >
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================================= -->
+    <!-- REPORT USER -->
+    <!-- ================================= -->
+
+    <% if (prescription.prescriptionImage) { %>
+
+        <div class="medical-shop-report-section">
+
+            <button
+                type="button"
+                class="medical-shop-report-btn"
+                onclick="openReportModal()"
+            >
+
+                <i class="fa-solid fa-flag"></i>
+
+                Report User
+
+            </button>
+
+        </div>
+
+    <% } %>
+
+
+
+    <!-- ================================= -->
+    <!-- RESPONSE -->
+    <!-- ================================= -->
+
+    <section class="shop-response-card">
+
+        <div class="shop-section-heading">
+
+            <div>
+
+                <p>
+                    MEDICINE AVAILABILITY
+                </p>
+
+                <h2>
+                    Enter Medicines
+                </h2>
+
+                <span>
+                    Add the medicines visible in the prescription
+                    and mark whether each one is available.
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <% if (existingResponse) { %>
+
+
+            <!-- ================================= -->
+            <!-- EXISTING RESPONSE -->
+            <!-- ================================= -->
+
+            <div class="shop-existing-response">
+
+                <div class="shop-existing-response-header">
+
+                    <div class="shop-existing-response-icon">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            Response Already Submitted
+                        </h3>
+
+                        <p>
+                            You have already responded to this prescription.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="shop-existing-medicines">
+
+                    <% for (
+                        let i = 0;
+                        i < existingResponse.medicines.length;
+                        i++
+                    ) {
+
+                        const medicine =
+                            existingResponse.medicines[i];
+
+                    %>
+
+
+                        <div class="shop-existing-medicine-row">
+
+                            <span>
+                                <%= medicine.name %>
+                            </span>
+
+
+                            <% if (medicine.available) { %>
+
+                                <span class="shop-available">
+                                    Available
+                                </span>
+
+                            <% } else { %>
+
+                                <span class="shop-unavailable">
+                                    Unavailable
+                                </span>
+
+                            <% } %>
+
+                        </div>
+
+
+                    <% } %>
+
+                </div>
+
+
+                <% if (existingResponse.note) { %>
+
+                    <div class="shop-existing-note">
+
+                        <strong>
+                            Note
+                        </strong>
+
+                        <p>
+                            <%= existingResponse.note %>
+                        </p>
+
+                    </div>
+
+                <% } %>
+
+
+            </div>
+
+
+        <% } else { %>
+
+
+            <!-- ================================= -->
+            <!-- RESPONSE FORM -->
+            <!-- ================================= -->
+
+            <form
+                action="/medicare/medical-shop/prescriptions/<%= prescription._id %>/respond"
+                method="POST"
+                id="prescriptionResponseForm"
+            >
+
+                <div
+                    id="medicineRows"
+                    class="shop-medicine-rows"
+                >
+
+                    <div class="shop-medicine-row">
+
+                        <div class="shop-medicine-number">
+                            1
+                        </div>
+
+
+                        <div class="shop-medicine-input-group">
+
+                            <label>
+                                Medicine Name
+                            </label>
+
+                            <input
+                                type="text"
+                                name="medicines[0][name]"
+                                placeholder="Enter medicine name"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="shop-medicine-availability">
+
+                            <label>
+                                Availability
+                            </label>
+
+                            <select
+                                name="medicines[0][available]"
+                                required
+                            >
+
+                                <option value="">
+                                    Select availability
+                                </option>
+
+                                <option value="true">
+                                    Available
+                                </option>
+
+                                <option value="false">
+                                    Unavailable
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <button
+                            type="button"
+                            class="shop-remove-medicine"
+                            onclick="removeMedicine(this)"
+                            disabled
+                        >
+
+                            <i class="fa-solid fa-trash"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <button
+                    type="button"
+                    class="shop-add-medicine-btn"
+                    onclick="addMedicine()"
+                >
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    Add Medicine
+
+                </button>
+
+
+
+                <div class="shop-response-note">
+
+                    <label for="note">
+
+                        Note
+
+                        <span>
+                            (Optional)
+                        </span>
+
+                    </label>
+
+
+                    <textarea
+                        id="note"
+                        name="note"
+                        rows="4"
+                        placeholder="Add any additional information for the user..."
+                    ></textarea>
+
+                </div>
+
+
+
+                <div class="shop-response-submit">
+
+                    <button
+                        type="submit"
+                        class="shop-submit-response-btn"
+                    >
+
+                        <i class="fa-solid fa-paper-plane"></i>
+
+                        Submit Response
+
+                    </button>
+
+                </div>
+
+            </form>
+
+
+        <% } %>
+
+    </section>
+
+</div>
+
+
+
+<!-- ================================= -->
+<!-- REPORT USER CONFIRMATION MODAL -->
+<!-- ================================= -->
+
+<div
+    id="reportUserModal"
+    class="medical-report-overlay"
+>
+
+    <div class="medical-report-modal">
+
+
+        <!-- CLOSE -->
+
+        <button
+            type="button"
+            class="medical-report-close"
+            onclick="closeReportModal()"
+        >
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+
+
+        <!-- ICON -->
+
+        <div class="medical-report-icon">
+
+            <i class="fa-solid fa-flag"></i>
+
+        </div>
+
+
+
+        <!-- TITLE -->
+
+        <h2>
+            Report User
+        </h2>
+
+
+
+        <!-- MESSAGE -->
+
+        <p>
+            Are you sure you want to report this user
+            for this prescription?
+        </p>
+
+
+
+        <p class="medical-report-warning">
+
+            This report will be recorded against
+            the user account.
+
+        </p>
+
+
+
+        <!-- ACTION BUTTONS -->
+
+        <div class="medical-report-actions">
+
+
+            <!-- CANCEL -->
+
+            <button
+                type="button"
+                class="medical-report-cancel"
+                onclick="closeReportModal()"
+            >
+
+                Cancel
+
+            </button>
+
+
+
+            <!-- REPORT FORM -->
+
+            <form
+                action="/medicare/medical-shop/prescriptions/<%= prescription._id %>/report-user"
+                method="POST"
+            >
+
+                <button
+                    type="submit"
+                    class="medical-report-confirm"
+                >
+
+                    <i class="fa-solid fa-flag"></i>
+
+                    Report User
+
+                </button>
+
+            </form>
+
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+
+<!-- ================================= -->
+<!-- JAVASCRIPT -->
+<!-- ================================= -->
+
+<script>
+
+    let medicineIndex = 1;
+
+
+
+    // =================================
+    // ADD MEDICINE
+    // =================================
+
+    function addMedicine() {
+
+        const medicineRows =
+            document.getElementById(
+                "medicineRows"
+            );
+
+
+        const row =
+            document.createElement(
+                "div"
+            );
+
+
+        row.className =
+            "shop-medicine-row";
+
+
+        row.innerHTML = `
+
+            <div class="shop-medicine-number">
+                ${medicineIndex + 1}
+            </div>
+
+
+            <div class="shop-medicine-input-group">
+
+                <label>
+                    Medicine Name
+                </label>
+
+
+                <input
+                    type="text"
+                    name="medicines[${medicineIndex}][name]"
+                    placeholder="Enter medicine name"
+                    required
+                >
+
+            </div>
+
+
+            <div class="shop-medicine-availability">
+
+                <label>
+                    Availability
+                </label>
+
+
+                <select
+                    name="medicines[${medicineIndex}][available]"
+                    required
+                >
+
+                    <option value="">
+                        Select availability
+                    </option>
+
+
+                    <option value="true">
+                        Available
+                    </option>
+
+
+                    <option value="false">
+                        Unavailable
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="shop-remove-medicine"
+                onclick="removeMedicine(this)"
+            >
+
+                <i class="fa-solid fa-trash"></i>
+
+            </button>
+
+        `;
+
+
+        medicineRows.appendChild(
+            row
+        );
+
+
+        medicineIndex++;
+
+
+        updateMedicineNumbers();
+
+    }
+
+
+
+    // =================================
+    // REMOVE MEDICINE
+    // =================================
+
+    function removeMedicine(button) {
+
+        const row =
+            button.closest(
+                ".shop-medicine-row"
+            );
+
+
+        row.remove();
+
+
+        updateMedicineNumbers();
+
+    }
+
+
+
+    // =================================
+    // UPDATE MEDICINE NUMBERS
+    // =================================
+
+    function updateMedicineNumbers() {
+
+        const rows =
+            document.querySelectorAll(
+                ".shop-medicine-row"
+            );
+
+
+        for (
+            let i = 0;
+            i < rows.length;
+            i++
+        ) {
+
+            const number =
+                rows[i].querySelector(
+                    ".shop-medicine-number"
+                );
+
+
+            number.textContent =
+                i + 1;
+
+        }
+
+    }
+
+
+
+    // =================================
+    // OPEN REPORT MODAL
+    // =================================
+
+    function openReportModal() {
+
+        const modal =
+            document.getElementById(
+                "reportUserModal"
+            );
+
+
+        modal.classList.add(
+            "show"
+        );
+
+        document.body.style.overflow =
+            "hidden";
+
+    }
+
+
+
+    // =================================
+    // CLOSE REPORT MODAL
+    // =================================
+
+    function closeReportModal() {
+
+        const modal =
+            document.getElementById(
+                "reportUserModal"
+            );
+
+
+        modal.classList.remove(
+            "show"
+        );
+
+        document.body.style.overflow =
+            "";
+
+    }
+
+
+
+    // =================================
+    // CLICK OUTSIDE MODAL
+    // =================================
+
+    document
+        .getElementById(
+            "reportUserModal"
+        )
+        .addEventListener(
+            "click",
+            function(event) {
+
+                if (
+                    event.target === this
+                ) {
+
+                    closeReportModal();
+
+                }
+
+            }
+        );
+
+
+
+    // =================================
+    // ESC KEY
+    // =================================
+
+    document.addEventListener(
+        "keydown",
+        function(event) {
+
+            if (
+                event.key ===
+                "Escape"
+            ) {
+
+                closeReportModal();
+
+            }
+
+        }
+    );
+
+</script>

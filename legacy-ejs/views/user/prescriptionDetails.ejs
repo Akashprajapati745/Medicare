@@ -1,0 +1,378 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="prescription-details-page">
+
+    <!-- HEADER -->
+    <section class="prescription-details-header">
+
+        <a
+            href="/medicare/user/prescriptions"
+            class="prescription-details-back"
+        >
+            <i class="fa-solid fa-arrow-left"></i>
+            My Prescriptions
+        </a>
+
+        <p class="prescription-details-eyebrow">
+            MY PRESCRIPTION
+        </p>
+
+        <h1>
+            Prescription Details
+        </h1>
+
+        <p>
+            View your uploaded prescription and responses
+            from registered medical shops.
+        </p>
+
+    </section>
+
+
+    <!-- PRESCRIPTION -->
+    <section class="prescription-details-card">
+
+        <div class="prescription-details-card-header">
+
+            <div>
+                <p class="prescription-details-label">
+                    PRESCRIPTION IMAGE
+                </p>
+
+                <h2>
+                    Your Prescription
+                </h2>
+            </div>
+
+
+            <div>
+
+                <% if (prescription.status === "pending") { %>
+
+                    <span class="prescription-status pending">
+                        Pending
+                    </span>
+
+                <% } else if (prescription.status === "responses_received") { %>
+
+                    <span class="prescription-status received">
+                        Responses Received
+                    </span>
+
+                <% } else { %>
+
+                    <span class="prescription-status completed">
+                        Completed
+                    </span>
+
+                <% } %>
+
+            </div>
+
+        </div>
+
+
+        <!-- IMAGE -->
+        <div class="prescription-details-image-wrapper">
+
+            <img
+                src="<%= prescription.prescriptionImage %>"
+                alt="Uploaded Prescription"
+                class="prescription-details-image"
+            >
+
+        </div>
+
+
+        <!-- DETAILS -->
+        <div class="prescription-detail-grid">
+
+            <div class="prescription-detail-row">
+
+                <span>
+                    <i class="fa-solid fa-location-dot"></i>
+                    City
+                </span>
+
+                <strong>
+                    <%= prescription.location.city %>
+                </strong>
+
+            </div>
+
+
+            <div class="prescription-detail-row">
+
+                <span>
+                    <i class="fa-regular fa-calendar"></i>
+                    Uploaded
+                </span>
+
+                <strong>
+                    <%= new Date(prescription.createdAt).toLocaleDateString("en-IN") %>
+                </strong>
+
+            </div>
+
+
+            <div class="prescription-detail-row">
+
+                <span>
+                    <i class="fa-solid fa-location-crosshairs"></i>
+                    Location
+                </span>
+
+                <strong>
+
+                    <% if (
+                        prescription.location.latitude &&
+                        prescription.location.longitude
+                    ) { %>
+
+                        Captured
+
+                    <% } else { %>
+
+                        Not provided
+
+                    <% } %>
+
+                </strong>
+
+            </div>
+
+
+            <div class="prescription-detail-row">
+
+                <span>
+                    <i class="fa-solid fa-store"></i>
+                    Shops Contacted
+                </span>
+
+                <strong>
+                    <%= prescription.medicalShops.length %>
+                </strong>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SHOP RESPONSES -->
+    <section class="prescription-responses-section">
+
+        <div class="prescription-responses-heading">
+
+            <div>
+
+                <p>
+                    MEDICAL SHOP RESPONSES
+                </p>
+
+                <h2>
+                    Availability Results
+                </h2>
+
+                <span>
+                    See which medicines each medical shop has available.
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <% if (!responses || responses.length === 0) { %>
+
+            <div class="prescription-responses-empty">
+
+                <div class="responses-empty-icon">
+                    <i class="fa-regular fa-clock"></i>
+                </div>
+
+                <h3>
+                    No Responses Yet
+                </h3>
+
+                <p>
+                    Medical shops have not responded to this
+                    prescription yet. Please check again later.
+                </p>
+
+            </div>
+
+        <% } else { %>
+
+
+            <div class="prescription-response-list">
+
+                <% for (let i = 0; i < responses.length; i++) {
+
+                    const response = responses[i];
+
+                    let availableCount = 0;
+
+                    for (
+                        let j = 0;
+                        j < response.medicines.length;
+                        j++
+                    ) {
+
+                        if (response.medicines[j].available) {
+                            availableCount++;
+                        }
+
+                    }
+
+                    const totalCount =
+                        response.medicines.length;
+
+                %>
+
+
+                    <div class="prescription-response-card">
+
+                        <!-- SHOP HEADER -->
+                        <div class="prescription-response-header">
+
+                            <div class="prescription-shop-icon">
+                                <i class="fa-solid fa-store"></i>
+                            </div>
+
+
+                            <div class="prescription-shop-main">
+
+                                <h3>
+                                    <%= response.medicalShop.shopName %>
+                                </h3>
+
+                                <p>
+                                    <%= response.medicalShop.address %>,
+                                    <%= response.medicalShop.city %>
+                                </p>
+
+                            </div>
+
+
+                            <div class="prescription-response-score">
+
+                                <strong>
+                                    <%= availableCount %>/<%= totalCount %>
+                                </strong>
+
+                                <span>
+                                    Available
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- MEDICINES -->
+                        <div class="prescription-response-medicines">
+
+                            <% for (
+                                let j = 0;
+                                j < response.medicines.length;
+                                j++
+                            ) {
+
+                                const medicine =
+                                    response.medicines[j];
+
+                            %>
+
+
+                                <div class="prescription-response-medicine">
+
+                                    <span>
+                                        <%= medicine.name %>
+                                    </span>
+
+
+                                    <% if (medicine.available) { %>
+
+                                        <span class="medicine-availability available">
+
+                                            <i class="fa-solid fa-check"></i>
+
+                                            Available
+
+                                        </span>
+
+                                    <% } else { %>
+
+                                        <span class="medicine-availability unavailable">
+
+                                            <i class="fa-solid fa-xmark"></i>
+
+                                            Unavailable
+
+                                        </span>
+
+                                    <% } %>
+
+                                </div>
+
+
+                            <% } %>
+
+                        </div>
+
+
+                        <!-- NOTE -->
+                        <% if (response.note) { %>
+
+                            <div class="prescription-response-note">
+
+                                <div>
+
+                                    <i class="fa-regular fa-note-sticky"></i>
+
+                                    <strong>
+                                        Shop Note
+                                    </strong>
+
+                                </div>
+
+                                <p>
+                                    <%= response.note %>
+                                </p>
+
+                            </div>
+
+                        <% } %>
+
+
+                        <!-- RESPONSE DATE -->
+                        <div class="prescription-response-footer">
+
+                            <span>
+
+                                <i class="fa-regular fa-clock"></i>
+
+                                Responded on
+
+                                <%= new Date(
+                                    response.respondedAt
+                                ).toLocaleDateString("en-IN") %>
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                <% } %>
+
+            </div>
+
+        <% } %>
+
+    </section>
+
+</div>

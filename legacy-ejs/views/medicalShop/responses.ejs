@@ -1,0 +1,358 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="shop-response-history-page">
+
+    <!-- ================================= -->
+    <!-- HEADER -->
+    <!-- ================================= -->
+
+    <section class="shop-response-history-header">
+
+        <a
+            href="/medicare/medical-shop/dashboard"
+            class="shop-response-back"
+        >
+            <i class="fa-solid fa-arrow-left"></i>
+            Back to Dashboard
+        </a>
+
+
+        <p class="shop-response-eyebrow">
+            RESPONSE HISTORY
+        </p>
+
+
+        <h1>
+            Response History
+        </h1>
+
+
+        <p>
+            View all prescription responses submitted
+            by your medical shop.
+        </p>
+
+    </section>
+
+
+
+    <!-- ================================= -->
+    <!-- RESPONSES -->
+    <!-- ================================= -->
+
+    <% if (responses.length === 0) { %>
+
+        <!-- EMPTY STATE -->
+
+        <div class="shop-response-empty">
+
+            <div class="shop-response-empty-icon">
+
+                <i class="fa-solid fa-clock-rotate-left"></i>
+
+            </div>
+
+
+            <h2>
+                No Responses Yet
+            </h2>
+
+
+            <p>
+                Your submitted prescription responses
+                will appear here.
+            </p>
+
+
+            <a
+                href="/medicare/medical-shop/prescriptions"
+                class="shop-response-empty-btn"
+            >
+                View Prescription Requests
+            </a>
+
+        </div>
+
+    <% } else { %>
+
+
+        <!-- RESPONSE COUNT -->
+
+        <div class="shop-response-history-top">
+
+            <div>
+
+                <span>
+                    TOTAL RESPONSES
+                </span>
+
+                <strong>
+                    <%= responses.length %>
+                </strong>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- RESPONSE LIST -->
+
+        <div class="shop-response-history-list">
+
+            <% responses.forEach(response => { %>
+
+                <div class="shop-response-history-card">
+
+
+                    <!-- CARD HEADER -->
+
+                    <div class="shop-response-history-card-header">
+
+                        <div class="shop-response-history-user">
+
+                            <div class="shop-response-history-avatar">
+
+                                <i class="fa-regular fa-user"></i>
+
+                            </div>
+
+
+                            <div>
+
+                                <h3>
+
+                                    <% if (response.prescription && response.prescription.user) { %>
+
+                                        <%= response.prescription.user.username %>
+
+                                    <% } else { %>
+
+                                        User no longer available
+
+                                    <% } %>
+
+                                </h3>
+
+
+                                <p>
+
+                                    <% if (response.prescription && response.prescription.user) { %>
+
+                                        <%= response.prescription.user.email %>
+
+                                    <% } else { %>
+
+                                        Email unavailable
+
+                                    <% } %>
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <span class="shop-response-history-status">
+
+                            <i class="fa-solid fa-circle-check"></i>
+
+                            Response Submitted
+
+                        </span>
+
+                    </div>
+
+
+
+                    <!-- REQUEST DETAILS -->
+
+                    <div class="shop-response-history-details">
+
+
+                        <div class="shop-response-history-detail">
+
+                            <span>
+                                <i class="fa-solid fa-location-dot"></i>
+                                City
+                            </span>
+
+                            <strong>
+
+                                <% if (
+                                    response.prescription &&
+                                    response.prescription.location
+                                ) { %>
+
+                                    <%= response.prescription.location.city %>
+
+                                <% } else { %>
+
+                                    Not available
+
+                                <% } %>
+
+                            </strong>
+
+                        </div>
+
+
+
+                        <div class="shop-response-history-detail">
+
+                            <span>
+                                <i class="fa-regular fa-calendar"></i>
+                                Prescription Date
+                            </span>
+
+                            <strong>
+
+                                <% if (response.prescription) { %>
+
+                                    <%= new Date(
+                                        response.prescription.createdAt
+                                    ).toLocaleDateString("en-IN") %>
+
+                                <% } else { %>
+
+                                    Not available
+
+                                <% } %>
+
+                            </strong>
+
+                        </div>
+
+
+
+                        <div class="shop-response-history-detail">
+
+                            <span>
+                                <i class="fa-regular fa-clock"></i>
+                                Responded On
+                            </span>
+
+                            <strong>
+
+                                <%= new Date(
+                                    response.respondedAt
+                                ).toLocaleDateString(
+                                    "en-IN"
+                                ) %>
+
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- MEDICINES -->
+
+                    <div class="shop-response-history-medicines">
+
+                        <div class="shop-response-history-section-title">
+
+                            <i class="fa-solid fa-pills"></i>
+
+                            Medicines
+
+                        </div>
+
+
+                        <div class="shop-response-history-medicine-list">
+
+                            <% response.medicines.forEach(
+                                medicine => {
+                            %>
+
+                                <div class="shop-response-history-medicine">
+
+                                    <span>
+                                        <%= medicine.name %>
+                                    </span>
+
+
+                                    <% if (medicine.available) { %>
+
+                                        <span class="shop-history-available">
+                                            Available
+                                        </span>
+
+                                    <% } else { %>
+
+                                        <span class="shop-history-unavailable">
+                                            Unavailable
+                                        </span>
+
+                                    <% } %>
+
+                                </div>
+
+                            <% }) %>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- NOTE -->
+
+                    <% if (response.note) { %>
+
+                        <div class="shop-response-history-note">
+
+                            <div class="shop-response-history-section-title">
+
+                                <i class="fa-regular fa-note-sticky"></i>
+
+                                Note
+
+                            </div>
+
+
+                            <p>
+                                <%= response.note %>
+                            </p>
+
+                        </div>
+
+                    <% } %>
+
+
+
+                    <!-- VIEW REQUEST -->
+
+                    <% if (response.prescription) { %>
+
+                        <div class="shop-response-history-footer">
+
+                            <a
+                                href="/medicare/medical-shop/prescriptions/<%= response.prescription._id %>"
+                                class="shop-response-view-btn"
+                            >
+
+                                View Prescription
+
+                                <i class="fa-solid fa-arrow-right"></i>
+
+                            </a>
+
+                        </div>
+
+                    <% } %>
+
+
+                </div>
+
+            <% }) %>
+
+        </div>
+
+
+    <% } %>
+
+</div>

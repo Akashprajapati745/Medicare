@@ -1,0 +1,514 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="admin-dashboard">
+
+    <div class="admin-dashboard-header">
+
+        <div>
+
+            <h1>
+                Medical Shop Verification
+            </h1>
+
+            <p>
+                Review registered medical shops
+                and verify their license.
+            </p>
+
+        </div>
+
+
+        <a
+            href="/medicare/admin/logout"
+            class="medical-shop-login"
+        >
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+        </a>
+
+    </div>
+
+
+
+    <!-- ================================= -->
+    <!-- PENDING SHOPS -->
+    <!-- ================================= -->
+
+    <% if (pendingShops.length === 0) { %>
+
+        <div class="admin-empty-state">
+
+            <i class="fa-solid fa-circle-check"></i>
+
+            <h3>
+                No pending shops
+            </h3>
+
+            <p>
+                There are no medical shops waiting
+                for verification.
+            </p>
+
+        </div>
+
+    <% } else { %>
+
+
+        <div class="admin-shop-list">
+
+            <% pendingShops.forEach(shop => { %>
+
+                <div class="admin-shop-card">
+
+
+                    <!-- SHOP HEADER -->
+
+                    <div class="admin-shop-card-header">
+
+                        <div>
+
+                            <h2>
+                                <%= shop.shopName %>
+                            </h2>
+
+                            <span class="admin-status pending">
+                                Pending Verification
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- SHOP DETAILS -->
+
+                    <div class="admin-shop-details">
+
+                        <div>
+                            <strong>Owner:</strong>
+                            <%= shop.ownerName %>
+                        </div>
+
+                        <div>
+                            <strong>Phone:</strong>
+                            <%= shop.phone %>
+                        </div>
+
+                        <div>
+                            <strong>Email:</strong>
+                            <%= shop.email %>
+                        </div>
+
+                        <div>
+                            <strong>Address:</strong>
+                            <%= shop.address %>
+                        </div>
+
+                        <div>
+                            <strong>City:</strong>
+                            <%= shop.city %>
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                License Number:
+                            </strong>
+
+                            <span class="license-number">
+                                <%= shop.licenseNumber %>
+                            </span>
+
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Registered On:
+                            </strong>
+
+                            <%= new Date(
+                                shop.createdAt
+                            ).toLocaleDateString("en-IN") %>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- ACTION BUTTONS -->
+
+                    <div class="admin-shop-actions">
+
+
+                        <!-- VERIFY LICENSE -->
+
+                        <a
+                            href="https://fdamfg.maharashtra.gov.in/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="admin-verify-btn"
+                        >
+
+                            <i class="fa-solid fa-shield-halved"></i>
+
+                            Verify License
+
+                        </a>
+
+
+
+                        <!-- APPROVE -->
+
+                        <form
+                            action="/medicare/admin/shops/<%= shop._id %>/approve"
+                            method="POST"
+                            class="admin-action-form"
+                        >
+
+                            <button
+                                type="button"
+                                class="admin-approve-btn admin-confirm-trigger"
+                                data-action="approve"
+                                data-form=""
+                            >
+
+                                <i class="fa-solid fa-check"></i>
+
+                                Approve
+
+                            </button>
+
+                        </form>
+
+
+
+                        <!-- REJECT -->
+
+                        <form
+                            action="/medicare/admin/shops/<%= shop._id %>/reject"
+                            method="POST"
+                            class="admin-action-form"
+                        >
+
+                            <button
+                                type="button"
+                                class="admin-reject-btn admin-confirm-trigger"
+                                data-action="reject"
+                                data-form=""
+                            >
+
+                                <i class="fa-solid fa-xmark"></i>
+
+                                Reject
+
+                            </button>
+
+                        </form>
+
+
+                    </div>
+
+
+                </div>
+
+
+            <% }) %>
+
+
+        </div>
+
+
+    <% } %>
+
+
+</div>
+
+
+
+<!-- ================================= -->
+<!-- CONFIRMATION MODAL -->
+<!-- ================================= -->
+
+<div
+    id="adminConfirmModal"
+    class="admin-confirm-overlay"
+>
+
+    <div class="admin-confirm-modal">
+
+
+        <button
+            type="button"
+            id="adminConfirmClose"
+            class="admin-confirm-close"
+        >
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+
+        <div class="admin-confirm-icon">
+
+            <i
+                id="adminConfirmIcon"
+                class="fa-solid fa-circle-question"
+            ></i>
+
+        </div>
+
+
+        <h2 id="adminConfirmTitle">
+            Confirm Action
+        </h2>
+
+
+        <p id="adminConfirmMessage">
+            Are you sure you want to continue?
+        </p>
+
+
+        <div class="admin-confirm-actions">
+
+
+            <button
+                type="button"
+                id="adminConfirmCancel"
+                class="admin-confirm-cancel"
+            >
+                Cancel
+            </button>
+
+
+            <button
+                type="button"
+                id="adminConfirmProceed"
+                class="admin-confirm-proceed"
+            >
+                Confirm
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+    const confirmModal =
+        document.getElementById(
+            "adminConfirmModal"
+        );
+
+    const confirmTitle =
+        document.getElementById(
+            "adminConfirmTitle"
+        );
+
+    const confirmMessage =
+        document.getElementById(
+            "adminConfirmMessage"
+        );
+
+    const confirmIcon =
+        document.getElementById(
+            "adminConfirmIcon"
+        );
+
+    const confirmProceed =
+        document.getElementById(
+            "adminConfirmProceed"
+        );
+
+    const confirmCancel =
+        document.getElementById(
+            "adminConfirmCancel"
+        );
+
+    const confirmClose =
+        document.getElementById(
+            "adminConfirmClose"
+        );
+
+
+    let selectedForm = null;
+    let selectedAction = null;
+
+
+    // =====================================
+    // OPEN MODAL
+    // =====================================
+
+    document
+        .querySelectorAll(
+            ".admin-confirm-trigger"
+        )
+        .forEach(button => {
+
+            button.addEventListener(
+                "click",
+                () => {
+
+                    selectedForm =
+                        button.closest(
+                            "form"
+                        );
+
+                    selectedAction =
+                        button.dataset.action;
+
+
+                    if (
+                        selectedAction ===
+                        "approve"
+                    ) {
+
+                        confirmTitle.textContent =
+                            "Approve Medical Shop";
+
+                        confirmMessage.textContent =
+                            "Have you verified this medical shop license and want to approve this registration?";
+
+                        confirmIcon.className =
+                            "fa-solid fa-circle-check";
+
+                        confirmProceed.textContent =
+                            "Approve";
+
+                        confirmProceed.className =
+                            "admin-confirm-proceed approve";
+
+                    }
+
+
+                    if (
+                        selectedAction ===
+                        "reject"
+                    ) {
+
+                        confirmTitle.textContent =
+                            "Reject Medical Shop";
+
+                        confirmMessage.textContent =
+                            "Are you sure you want to reject this medical shop registration?";
+
+                        confirmIcon.className =
+                            "fa-solid fa-circle-xmark";
+
+                        confirmProceed.textContent =
+                            "Reject";
+
+                        confirmProceed.className =
+                            "admin-confirm-proceed reject";
+
+                    }
+
+
+                    confirmModal.classList.add(
+                        "show"
+                    );
+
+                }
+            );
+
+        });
+
+
+
+    // =====================================
+    // PROCEED
+    // =====================================
+
+    confirmProceed.addEventListener(
+        "click",
+        () => {
+
+            if (selectedForm) {
+
+                selectedForm.submit();
+
+            }
+
+        }
+    );
+
+
+
+    // =====================================
+    // CLOSE MODAL
+    // =====================================
+
+    function closeConfirmModal() {
+
+        confirmModal.classList.remove(
+            "show"
+        );
+
+        selectedForm = null;
+        selectedAction = null;
+
+    }
+
+
+    confirmCancel.addEventListener(
+        "click",
+        closeConfirmModal
+    );
+
+
+    confirmClose.addEventListener(
+        "click",
+        closeConfirmModal
+    );
+
+
+
+    // =====================================
+    // CLICK OUTSIDE MODAL
+    // =====================================
+
+    confirmModal.addEventListener(
+        "click",
+        event => {
+
+            if (
+                event.target ===
+                confirmModal
+            ) {
+
+                closeConfirmModal();
+
+            }
+
+        }
+    );
+
+
+
+    // =====================================
+    // ESC KEY
+    // =====================================
+
+    document.addEventListener(
+        "keydown",
+        event => {
+
+            if (
+                event.key ===
+                "Escape"
+            ) {
+
+                closeConfirmModal();
+
+            }
+
+        }
+    );
+
+</script>

@@ -1,0 +1,192 @@
+<% layout("layouts/boilerplate") %>
+
+<div class="medical-shop-auth">
+
+    <div class="medical-shop-auth-card medical-shop-register-card">
+
+        <div class="medical-shop-auth-header">
+
+            <div class="medical-shop-auth-icon">
+                <i class="fa-solid fa-store"></i>
+            </div>
+
+            <h2>Medical Shop Registration</h2>
+
+            <p>
+                Register your medical shop with MEDICARE
+            </p>
+
+        </div>
+
+
+        <form
+            action="/medicare/medical-shop/register"
+            method="POST"
+            class="medical-shop-auth-form needs-validation"
+            novalidate
+        >
+
+            <div class="medical-shop-register-grid">
+
+                <div class="medical-shop-form-group">
+
+                    <label>Medical Shop Name</label>
+
+                    <input
+                        type="text"
+                        name="medicalShop[shopName]"
+                        class="form-control"
+                        placeholder="Enter shop name"
+                        required
+                    >
+                    <div class="valid-feedback">Shop Name Looks Good!</div>
+                    <div class="invalid-feedback">Enter your shop name!</div>
+                </div>
+
+
+                <div class="medical-shop-form-group">
+
+                    <label>Owner Name</label>
+
+                    <input
+                        type="text"
+                        name="medicalShop[ownerName]"
+                        class="form-control"
+                        placeholder="Enter owner name"
+                        required
+                    >
+                    <div class="invalid-feedback">Enter Your Name!</div>
+                </div>
+
+
+                <div class="medical-shop-form-group">
+
+                    <label>Phone Number</label>
+
+                    <input
+                        type="tel"
+                        name="medicalShop[phone]"
+                        class="form-control"
+                        placeholder="Enter phone number"
+                        required
+                    >
+                    <div class="invalid-feedback">Enter your phone number!</div>
+                </div>
+
+
+                <div class="medical-shop-form-group">
+
+                    <label>Email</label>
+<input
+        type="email"
+        id="email"
+        name="medicalShop[email]"
+        placeholder="Enter your email"
+        pattern="[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"
+        title="Please enter a valid email address, e.g. example@gmail.com"
+        autocomplete="email"
+        class="form-control"
+        required
+    >
+
+                    <div class="invalid-feedback">Enter a valid name!</div>
+                </div>
+
+
+                <div class="medical-shop-form-group">
+
+                    <label>City</label>
+
+                    <input
+                        type="text"
+                        name="medicalShop[city]"
+                        class="form-control"
+                        placeholder="Enter city"
+                        required
+                    >
+                    <div class="invalid-feedback">Enter a valid city!</div>
+                </div>
+
+
+                <div class="medical-shop-form-group">
+
+                    <label>Medical License Number</label>
+
+                    <input
+                        type="text"
+                        name="medicalShop[licenseNumber]"
+                        class="form-control"
+                        placeholder="Enter license number"
+                        required
+                    >
+                    <b class="License">License Number should be valid.</b>
+                </div>
+                
+            </div>
+
+
+            <div class="medical-shop-form-group">
+
+                <label>Address</label>
+
+                <textarea
+                    name="medicalShop[address]"
+                    class="form-control"
+                    rows="3"
+                    placeholder="Enter complete shop address"
+                    required
+                ></textarea>
+                    <div class="invalid-feedback">Enter your shop location!</div>
+            </div>
+
+
+            <div class="medical-shop-form-group">
+
+                <label>Password</label>
+
+                <input
+                    type="password"
+                    name="medicalShop[password]"
+                    class="form-control"
+                    placeholder="Create password"
+                    required
+                >
+                    <div class="invalid-feedback">Create a password!</div>
+            </div>
+
+
+            <div class="medical-shop-license-note">
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+                Your medical license will be verified before registration.
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="medical-shop-auth-btn"
+            >
+
+                <i class="fa-solid fa-store"></i>
+                Register Medical Shop
+
+            </button>
+
+        </form>
+
+
+        <div class="medical-shop-auth-footer">
+
+            Already registered?
+
+            <a href="/medicare/medical-shop/login">
+                Login here
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

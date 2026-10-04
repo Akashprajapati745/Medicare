@@ -1,0 +1,172 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="user-dashboard">
+
+
+    <!-- HERO -->
+
+    <section class="user-dashboard-hero">
+
+        <div>
+
+            <p class="user-dashboard-eyebrow">
+                MEDICARE DASHBOARD
+            </p>
+
+            <h1>
+                Welcome back, <%= user.username %>
+                <span>👋</span>
+            </h1>
+
+            <p>
+                Manage your prescriptions and medical shop
+                responses from one place.
+            </p>
+
+        </div>
+
+
+        <div class="user-dashboard-hero-icon">
+
+            <i class="fa-solid fa-user"></i>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES -->
+
+    <section class="user-dashboard-feature-section">
+
+        <div class="user-dashboard-section-heading">
+
+            <div>
+
+                <span>
+                    MEDICARE FEATURES
+                </span>
+
+                <h2>
+                    What would you like to do?
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-action-grid">
+
+
+            <!-- UPLOAD -->
+
+            <a
+                href="/medicare/user/prescription/new"
+                class="user-dashboard-action-card"
+            >
+
+                <div class="user-dashboard-action-icon blue">
+
+                    <i class="fa-solid fa-file-prescription"></i>
+
+                </div>
+
+
+                <div>
+
+                    <h3>
+                        Upload Prescription
+                    </h3>
+
+                    <p>
+                        Upload your prescription and send it
+                        to registered medical shops in your city.
+                    </p>
+
+                    <span>
+                        Upload prescription
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+
+                </div>
+
+            </a>
+
+
+            <!-- MY PRESCRIPTIONS -->
+
+            <a
+                href="/medicare/user/prescriptions"
+                class="user-dashboard-action-card"
+            >
+
+                <div class="user-dashboard-action-icon purple">
+
+                    <i class="fa-solid fa-folder-open"></i>
+
+                </div>
+
+
+                <div>
+
+                    <h3>
+                        My Prescriptions
+                    </h3>
+
+                    <p>
+                        View your uploaded prescriptions and
+                        check medical shop responses.
+                    </p>
+
+                    <span>
+                        View prescriptions
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+
+                </div>
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    
+
+
+    <!-- HEALTH INFORMATION -->
+
+    <section class="user-dashboard-health-section">
+
+        <div class="user-dashboard-health-card">
+
+            <div class="user-dashboard-health-icon">
+
+                <i class="fa-solid fa-shield-heart"></i>
+
+            </div>
+
+
+            <div>
+
+                <h3>
+                    Your health information matters
+                </h3>
+
+                <p>
+                    MEDICARE helps you discover medicines,
+                    manage prescriptions and connect with
+                    nearby medical shops. Always consult a
+                    qualified healthcare professional before
+                    making treatment decisions.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>

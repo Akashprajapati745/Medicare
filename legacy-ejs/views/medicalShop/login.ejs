@@ -1,0 +1,80 @@
+<% layout("layouts/boilerplate") %>
+<div class="medical-shop-auth">
+
+    <div class="medical-shop-auth-card">
+
+        <div class="medical-shop-auth-header">
+
+            <div class="medical-shop-auth-icon">
+                <i class="fa-solid fa-store"></i>
+            </div>
+
+            <h2>Medical Shop Login</h2>
+
+            <p>
+                Login to manage your medical shop
+            </p>
+
+        </div>
+
+
+        <form
+            action="/medicare/medical-shop/login"
+            method="POST"
+            novalidate
+            class="medical-shop-auth-form needs-validation"
+        >
+
+            <div class="medical-shop-form-group">
+
+                <label>Email</label>
+
+                <input
+                    type="email"
+                    name="username"
+                    class="form-control"
+                    placeholder="Enter your email"
+                    required
+                >
+                <div class="invalid-feedback">Please enter your email.</div>
+            </div>
+
+
+            <div class="medical-shop-form-group">
+
+                <label>Password</label>
+
+                <input
+                    type="password"
+                    name="password"
+                    class="form-control"
+                    placeholder="Enter your password"
+                    required
+                >
+                <div class="invalid-feedback">Please enter your password.</div>
+            </div>
+
+
+            <button type="submit"class="medical-shop-auth-btn">
+
+                <i class="fa-solid fa-right-to-bracket"></i>
+                    Login
+
+            </button>
+
+        </form>
+
+
+        <div class="medical-shop-auth-footer">
+
+            Don't have an account?
+
+            <a href="/medicare/medical-shop/register">
+                Register here
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

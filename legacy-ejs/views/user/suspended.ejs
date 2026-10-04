@@ -1,0 +1,94 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="user-suspended-page">
+
+    <div class="user-suspended-card">
+
+        <div class="user-suspended-icon">
+
+            <i class="fa-solid fa-shield-halved"></i>
+
+        </div>
+
+
+        <h1>
+            Account Suspended
+        </h1>
+
+
+        <p>
+            Your MEDICARE account has been
+            suspended because it received reports
+            from multiple medical shops.
+        </p>
+
+
+        <p class="user-suspended-note">
+
+            Your account will now be removed
+            from MEDICARE.
+
+        </p>
+
+
+        <div
+            id="suspensionCountdown"
+            class="user-suspended-countdown"
+        >
+            10
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+let seconds = 10;
+
+const countdown =
+    document.getElementById(
+        "suspensionCountdown"
+    );
+
+
+const timer =
+    setInterval(
+        async () => {
+
+            seconds--;
+
+            countdown.textContent =
+                seconds;
+
+
+            if (seconds <= 0) {
+
+                clearInterval(timer);
+
+
+                const response =
+                    await fetch(
+                        "/medicare/user/complete-suspension",
+                        {
+                            method: "POST"
+                        }
+                    );
+
+
+                const data =
+                    await response.json();
+
+
+                window.location.href =
+                    data.redirect;
+
+            }
+
+        },
+        1000
+    );
+
+</script>

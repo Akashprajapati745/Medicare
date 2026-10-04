@@ -1,0 +1,988 @@
+<% layout("layouts/boilerplate") %>
+
+
+<!-- =================================
+     MEDICARE SEARCH PAGE
+================================== -->
+
+<div class="medicare-search-page">
+
+    <% if (typeof shopRejected !== "undefined" && shopRejected) { %>
+
+        <div
+            class="shop-rejection-alert"
+            id="shopRejectionAlert"
+        >
+
+            <div class="shop-rejection-content">
+
+                <div class="shop-rejection-icon">
+                    <i class="fa-solid fa-circle-xmark"></i>
+                </div>
+
+                <div>
+
+                    <h3>
+                        Medical Shop Registration Rejected
+                    </h3>
+
+                    <p>
+                        Your medical shop was rejected.
+                        Please try again.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="shop-rejection-close"
+                onclick="
+                    document
+                        .getElementById('shopRejectionAlert')
+                        .remove()
+                "
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+    <% } %>
+
+    <div class="med-container">
+
+
+        <!-- =================================
+             SEARCH HEADER
+        ================================== -->
+
+        <div class="search-page-header">
+
+            <span class="section-tag">
+                MEDICINE SEARCH
+            </span>
+
+
+            <h1>
+
+                Find your
+                <span>medicine</span>
+
+            </h1>
+
+
+            <p>
+
+                Search medicines, check their composition
+                and discover matching alternatives.
+
+            </p>
+
+        </div>
+
+
+
+        <!-- =================================
+             SEARCH FORM
+        ================================== -->
+
+        <div class="medicine-search-wrapper">
+
+            <form
+                action="/medicare/medicines/search"
+                method="GET"
+                class="medicine-search-form"
+                id="medicineSearchForm"
+            >
+
+                <input
+                    type="text"
+                    name="q"
+                    id="medicineSearchInput"
+                    class="medicine-search-input"
+                    placeholder="Search medicine..."
+                    value="<%= search || '' %>"
+                    autocomplete="off"
+                >
+
+
+                <button
+                    type="submit"
+                    class="medicine-search-button"
+                >
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    Search
+
+                </button>
+
+            </form>
+
+
+            <!-- =================================
+                 AUTOCOMPLETE SUGGESTIONS
+            ================================== -->
+
+            <div
+                id="medicineSuggestions"
+                class="medicine-suggestions"
+            ></div>
+
+        </div>
+
+
+
+        <!-- =================================
+             SEARCH RESULTS
+        ================================== -->
+
+        <% if (search) { %>
+
+
+            <div class="search-results-header">
+
+                <h2>
+
+                    Search Results for
+                    <span>"<%= search %>"</span>
+
+                </h2>
+
+
+                <% if (original) { %>
+
+                    <span class="result-count">
+
+                        Medicine Found
+
+                    </span>
+
+                <% } %>
+
+            </div>
+
+
+
+            <!-- =================================
+                 ORIGINAL / ALTERNATIVE BUTTONS
+            ================================== -->
+
+            <% if (original) { %>
+
+                <div class="medicine-switch">
+
+
+                    <a
+                        href="/medicare/medicines/search?q=<%= encodeURIComponent(search) %>&type=original"
+                        class="<%= type !== 'alternative' ? 'active' : '' %>"
+                    >
+
+                        <i class="fa-solid fa-pills"></i>
+
+                        Original
+
+                    </a>
+
+
+                    <a
+                        href="/medicare/medicines/search?q=<%= encodeURIComponent(search) %>&type=alternative"
+                        class="<%= type === 'alternative' ? 'active' : '' %>"
+                    >
+
+                        <i class="fa-solid fa-code-compare"></i>
+
+                        Alternatives
+
+                    </a>
+
+
+                </div>
+
+            <% } %>
+
+
+
+            <!-- =================================
+                 NORMAL SEARCH RESULTS
+            ================================== -->
+
+            <% if (
+                !original &&
+                medicines &&
+                medicines.length > 0
+            ) { %>
+
+
+                <section class="alternatives-section">
+
+
+                    <div class="alternatives-heading">
+
+                        <div>
+
+                            <h2>
+                                Matching Medicines
+                            </h2>
+
+                        </div>
+
+
+                        <p>
+
+                            <%= medicines.length %>
+                            medicines found
+
+                        </p>
+
+                    </div>
+
+
+
+                    <div class="alternative-medicine-grid">
+
+
+                        <% medicines.forEach((medicine, index) => { %>
+
+
+                            <div class="alternative-medicine-card">
+
+
+                                <span class="alternative-number">
+
+                                    <%= String(
+                                        index + 1
+                                    ).padStart(
+                                        2,
+                                        "0"
+                                    ) %>
+
+                                </span>
+
+
+
+                                <div class="alternative-icon">
+
+                                    <i class="fa-solid fa-pills"></i>
+
+                                </div>
+
+
+
+                                <h3>
+
+                                    <%= medicine.name %>
+
+                                </h3>
+
+
+
+                                <p class="alternative-composition">
+
+                                    <%= medicine.short_composition1 || "Composition not available" %>
+
+
+                                    <% if (
+                                        medicine.short_composition2
+                                    ) { %>
+
+                                        +
+
+                                        <%= medicine.short_composition2 %>
+
+                                    <% } %>
+
+                                </p>
+
+
+
+                                <div class="alternative-info">
+
+
+                                    <span class="alternative-price">
+
+                                        ₹<%= medicine.price %>
+
+                                    </span>
+
+
+
+                                    <span
+                                        class="alternative-manufacturer"
+                                        title="<%= medicine.manufacturer_name || '' %>"
+                                    >
+
+                                        <%= medicine.manufacturer_name || "Manufacturer not available" %>
+
+                                    </span>
+
+
+                                </div>
+
+
+
+                                <div
+                                    style="margin-top: 18px;"
+                                >
+
+
+                                    <a
+                                        href="/medicare/medicines/<%= encodeURIComponent(medicine.name) %>"
+                                        class="view-medicine-btn"
+                                    >
+
+                                        View Medicine
+
+                                        <i
+                                            class="fa-solid fa-arrow-right"
+                                        ></i>
+
+                                    </a>
+
+
+                                </div>
+
+
+                            </div>
+
+
+                        <% }) %>
+
+
+                    </div>
+
+
+                </section>
+
+
+            <% } %>
+
+
+
+            <!-- =================================
+                 ORIGINAL MEDICINE
+            ================================== -->
+
+            <% if (
+                original &&
+                type !== "alternative"
+            ) { %>
+
+
+                <section class="original-medicine-card">
+
+
+                    <span class="original-label">
+
+                        <i class="fa-solid fa-star"></i>
+
+                        Original Medicine
+
+                    </span>
+
+
+                    <h3>
+
+                        <%= original.name %>
+
+                    </h3>
+
+
+                    <p class="medicine-composition">
+
+                        <i class="fa-solid fa-flask"></i>
+
+                        <%= original.short_composition1 %>
+
+
+                        <% if (
+                            original.short_composition2
+                        ) { %>
+
+                            +
+
+                            <%= original.short_composition2 %>
+
+                        <% } %>
+
+                    </p>
+
+
+                    <div class="medicine-meta">
+
+
+                        <!-- Manufacturer -->
+
+                        <div class="medicine-meta-item">
+
+                            <span>
+                                Manufacturer
+                            </span>
+
+                            <strong>
+                                <%= original.manufacturer_name %>
+                            </strong>
+
+                        </div>
+
+
+
+                        <!-- Price -->
+
+                        <div class="medicine-meta-item">
+
+                            <span>
+                                Price
+                            </span>
+
+                            <strong class="medicine-price">
+
+                                ₹<%= original.price %>
+
+                            </strong>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <a
+                        href="/medicare/medicines/<%= encodeURIComponent(original.name) %>?type=original"
+                        class="view-medicine-btn"
+                    >
+
+                        View Medicine
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+
+                </section>
+
+
+            <% } %>
+
+
+
+            <!-- =================================
+                 ALTERNATIVE MEDICINES
+            ================================== -->
+
+            <% if (
+                type === "alternative" &&
+                alternatives &&
+                alternatives.length > 0
+            ) { %>
+
+
+                <section class="alternatives-section">
+
+
+                    <div class="alternatives-heading">
+
+                        <div>
+
+                            <h2>
+                                Alternative Medicines
+                            </h2>
+
+                        </div>
+
+
+                        <p>
+
+                            <%= alternatives.length %>
+                            alternatives found
+
+                        </p>
+
+                    </div>
+
+
+
+                    <div class="alternative-medicine-grid">
+
+
+                        <% alternatives.forEach((medicine, index) => { %>
+
+
+                            <div
+                                class="alternative-medicine-card reveal"
+                            >
+
+
+                                <span class="alternative-number">
+
+                                    <%= String(
+                                        index + 1
+                                    ).padStart(
+                                        2,
+                                        "0"
+                                    ) %>
+
+                                </span>
+
+
+                                <div class="alternative-icon">
+
+                                    <i class="fa-solid fa-pills"></i>
+
+                                </div>
+
+
+                                <h3>
+
+                                    <%= medicine.name %>
+
+                                </h3>
+
+
+                                <p class="alternative-composition">
+
+                                    <%= medicine.short_composition1 %>
+
+
+                                    <% if (
+                                        medicine.short_composition2
+                                    ) { %>
+
+                                        +
+
+                                        <%= medicine.short_composition2 %>
+
+                                    <% } %>
+
+                                </p>
+
+
+                                <div class="alternative-info">
+
+
+                                    <span class="alternative-price">
+
+                                        ₹<%= medicine.price %>
+
+                                    </span>
+
+
+                                    <span
+                                        class="alternative-manufacturer"
+                                        title="<%= medicine.manufacturer_name %>"
+                                    >
+
+                                        <%= medicine.manufacturer_name %>
+
+                                    </span>
+
+
+                                </div>
+
+
+                                <div
+                                    style="margin-top: 18px;"
+                                >
+
+                                    <a
+                                        href="/medicare/medicines/<%= encodeURIComponent(medicine.name) %>?type=alternative"
+                                        class="view-medicine-btn"
+                                    >
+
+                                        View Medicine
+
+                                        <i class="fa-solid fa-arrow-right"></i>
+
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+
+                        <% }) %>
+
+
+                    </div>
+
+
+                </section>
+
+
+            <% } %>
+
+
+
+            <!-- =================================
+                 NO ALTERNATIVES
+            ================================== -->
+
+            <% if (
+                type === "alternative" &&
+                (
+                    !alternatives ||
+                    alternatives.length === 0
+                )
+            ) { %>
+
+
+                <div class="medicine-empty-state">
+
+
+                    <div class="medicine-empty-icon">
+
+                        <i class="fa-solid fa-pills"></i>
+
+                    </div>
+
+
+                    <h3>
+
+                        No alternatives found
+
+                    </h3>
+
+
+                    <p>
+
+                        We couldn't find alternative
+                        medicines with the same composition.
+
+                    </p>
+
+
+                </div>
+
+
+            <% } %>
+
+
+
+        <% } else { %>
+
+
+            <!-- =================================
+                 INITIAL EMPTY STATE
+            ================================== -->
+
+            <div class="medicine-empty-state">
+
+
+                <div class="medicine-empty-icon">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                </div>
+
+
+                <h3>
+
+                    Search for a medicine
+
+                </h3>
+
+
+                <p>
+
+                    Enter a medicine name above to
+                    find its information and alternatives.
+
+                </p>
+
+
+            </div>
+
+
+        <% } %>
+
+
+    </div>
+
+</div>
+
+
+
+<!-- =================================
+     AUTOCOMPLETE JAVASCRIPT
+================================== -->
+
+<script>
+
+    const medicineSearchInput =
+        document.getElementById(
+            "medicineSearchInput"
+        );
+
+
+    const medicineSuggestions =
+        document.getElementById(
+            "medicineSuggestions"
+        );
+
+
+    let searchTimeout;
+
+
+    // =====================================
+    // INPUT EVENT
+    // =====================================
+
+    medicineSearchInput.addEventListener(
+        "input",
+        function () {
+
+            clearTimeout(
+                searchTimeout
+            );
+
+
+            const query =
+                medicineSearchInput.value.trim();
+
+
+            // =================================
+            // EMPTY SEARCH
+            // =================================
+
+            if (
+                query.length === 0
+            ) {
+
+                medicineSuggestions.innerHTML =
+                    "";
+
+                medicineSuggestions.classList.remove(
+                    "show"
+                );
+
+                return;
+
+            }
+
+
+            // =================================
+            // WAIT BEFORE API CALL
+            // =================================
+
+            searchTimeout =
+                setTimeout(
+                    async function () {
+
+                        try {
+
+                            const response =
+                                await fetch(
+
+                                    "/medicare/medicines/suggestions?q=" +
+
+                                    encodeURIComponent(
+                                        query
+                                    )
+
+                                );
+
+
+                            if (
+                                !response.ok
+                            ) {
+
+                                throw new Error(
+                                    "Failed to fetch suggestions"
+                                );
+
+                            }
+
+
+                            const medicines =
+                                await response.json();
+
+
+                            // =========================
+                            // CLEAR OLD SUGGESTIONS
+                            // =========================
+
+                            medicineSuggestions.innerHTML =
+                                "";
+
+
+                            // =========================
+                            // NO SUGGESTIONS
+                            // =========================
+
+                            if (
+                                medicines.length === 0
+                            ) {
+
+                                medicineSuggestions.classList.remove(
+                                    "show"
+                                );
+
+                                return;
+
+                            }
+
+
+                            // =========================
+                            // CREATE SUGGESTIONS
+                            // =========================
+
+                            medicines.forEach(
+                                function (medicine) {
+
+                                    const suggestion =
+                                        document.createElement(
+                                            "button"
+                                        );
+
+
+                                    suggestion.type =
+                                        "button";
+
+
+                                    suggestion.className =
+                                        "medicine-suggestion-item";
+
+
+                                    suggestion.innerHTML =
+
+                                        `
+                                        <i
+                                            class="fa-solid fa-pills"
+                                        ></i>
+
+                                        <span>
+                                            ${medicine.name}
+                                        </span>
+                                        `;
+
+
+                                    suggestion.addEventListener(
+                                        "click",
+                                        function () {
+
+                                            medicineSearchInput.value =
+                                                medicine.name;
+
+
+                                            medicineSuggestions.innerHTML =
+                                                "";
+
+
+                                            medicineSuggestions.classList.remove(
+                                                "show"
+                                            );
+
+
+                                            window.location.href =
+                                                "/medicare/medicines/search?q=" +
+
+                                                encodeURIComponent(
+                                                    medicine.name
+                                                );
+
+                                        }
+                                    );
+
+
+                                    medicineSuggestions.appendChild(
+                                        suggestion
+                                    );
+
+                                }
+                            );
+
+
+                            medicineSuggestions.classList.add(
+                                "show"
+                            );
+
+                        }
+
+
+                        catch (error) {
+
+                            console.error(
+                                "Autocomplete error:",
+                                error
+                            );
+
+
+                            medicineSuggestions.innerHTML =
+                                "";
+
+
+                            medicineSuggestions.classList.remove(
+                                "show"
+                            );
+
+                        }
+
+                    },
+
+                    300
+
+                );
+
+        }
+    );
+
+
+
+    // =====================================
+    // HIDE SUGGESTIONS
+    // WHEN CLICKING OUTSIDE
+    // =====================================
+
+    document.addEventListener(
+        "click",
+        function (event) {
+
+            const searchWrapper =
+                document.querySelector(
+                    ".medicine-search-wrapper"
+                );
+
+
+            if (
+                searchWrapper &&
+                !searchWrapper.contains(
+                    event.target
+                )
+            ) {
+
+                medicineSuggestions.classList.remove(
+                    "show"
+                );
+
+            }
+
+        }
+    );
+
+
+
+    // =====================================
+    // SHOW SUGGESTIONS AGAIN
+    // =====================================
+
+    medicineSearchInput.addEventListener(
+        "focus",
+        function () {
+
+            if (
+                medicineSuggestions.children.length > 0
+            ) {
+
+                medicineSuggestions.classList.add(
+                    "show"
+                );
+
+            }
+
+        }
+    );
+
+</script>

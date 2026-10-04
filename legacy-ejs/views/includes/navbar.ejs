@@ -1,0 +1,391 @@
+<nav
+    class="navbar navbar-expand-md sticky-top med-navbar"
+    id="medNavbar"
+>
+
+    <div class="container-fluid med-nav-container">
+
+
+        <!-- ========================= -->
+        <!-- BRAND -->
+        <!-- ========================= -->
+
+        <a
+            class="navbar-brand medicare-brand"
+            href="/medicare"
+        >
+
+            <span class="medicare-icon">
+                <i class="fa-solid fa-heart-pulse"></i>
+            </span>
+
+            <span class="medicare-name">
+                MEDICARE
+            </span>
+
+        </a>
+
+
+
+        <!-- ========================= -->
+        <!-- MOBILE TOGGLER -->
+        <!-- ========================= -->
+
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#medNavbarContent"
+            aria-controls="medNavbarContent"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+        >
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+
+
+        <div
+            class="collapse navbar-collapse"
+            id="medNavbarContent"
+        >
+
+
+            <!-- ========================= -->
+            <!-- CENTER SEARCH -->
+            <!-- ========================= -->
+
+            <div class="med-center-search">
+
+                <a
+                    href="/medicare/medicines/search"
+                    class="med-search-box"
+                >
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <span>
+                        Search medicines...
+                    </span>
+
+                </a>
+
+            </div>
+
+
+
+            <!-- ========================= -->
+            <!-- RIGHT SIDE -->
+            <!-- ========================= -->
+
+            <div class="navbar-nav med-right-nav">
+
+
+                <% if (isUserLoggedIn) { %>
+
+
+                    <!-- ========================= -->
+                    <!-- USER MENU -->
+                    <!-- ========================= -->
+
+                    <div class="dropdown">
+
+                        <button
+                            class="med-user-menu-btn"
+                            type="button"
+                            data-bs-toggle="dropdown"
+                            aria-expanded="false"
+                            aria-label="User menu"
+                        >
+
+                            <i class="fa-solid fa-bars"></i>
+
+                        </button>
+
+
+
+                        <div
+                            class="dropdown-menu
+                                   dropdown-menu-end
+                                   med-user-dropdown"
+                        >
+
+
+                            <!-- USER INFO -->
+
+                            <div
+                                class="med-user-dropdown-profile"
+                            >
+
+                                <div
+                                    class="med-user-dropdown-icon"
+                                >
+
+                                    <i class="fa-solid fa-user"></i>
+
+                                </div>
+
+
+                                <div>
+
+                                    <strong>
+                                        <%= userName %>
+                                    </strong>
+
+                                    <span>
+                                        <%= userEmail %>
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+
+                            <div class="dropdown-divider"></div>
+
+
+
+                            <!-- DASHBOARD -->
+
+                            <a
+                                href="/medicare/user/dashboard"
+                                class="dropdown-item"
+                            >
+
+                                <i
+                                    class="fa-solid fa-table-columns"
+                                ></i>
+
+                                Dashboard
+
+                            </a>
+
+
+
+                            <!-- MY PRESCRIPTIONS -->
+
+                            <a
+                                href="/medicare/user/prescriptions"
+                                class="dropdown-item"
+                            >
+
+                                <i
+                                    class="fa-solid fa-file-prescription"
+                                ></i>
+
+                                My Prescriptions
+
+                            </a>
+
+
+
+                           
+
+                            <div class="dropdown-divider"></div>
+
+
+
+                            <!-- LOGOUT -->
+
+                            <a
+                                href="/medicare/user/logout"
+                                class="dropdown-item med-user-logout"
+                            >
+
+                                <i
+                                    class="fa-solid fa-right-from-bracket"
+                                ></i>
+
+                                Logout
+
+                            </a>
+
+
+                        </div>
+
+                    </div>
+
+
+                <% } else if (isMedicalShopLoggedIn) { %>
+
+
+                    <!-- ========================= -->
+                    <!-- MEDICAL SHOP MENU -->
+                    <!-- ========================= -->
+
+                    <div class="dropdown">
+
+                        <button
+                            class="med-user-menu-btn"
+                            type="button"
+                            data-bs-toggle="dropdown"
+                            aria-expanded="false"
+                            aria-label="Medical shop menu"
+                        >
+
+                            <i class="fa-solid fa-bars"></i>
+
+                        </button>
+
+
+
+                        <div
+                            class="dropdown-menu
+                                   dropdown-menu-end
+                                   med-user-dropdown"
+                        >
+
+
+                            <!-- SHOP INFO -->
+
+                            <div
+                                class="med-user-dropdown-profile"
+                            >
+
+                                <div
+                                    class="med-user-dropdown-icon"
+                                >
+
+                                    <i class="fa-solid fa-store"></i>
+
+                                </div>
+
+
+                                <div>
+
+                                    <strong>
+                                        <%= shopName %>
+                                    </strong>
+
+                                    <span>
+                                        <%= shopEmail %>
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+
+                            <div class="dropdown-divider"></div>
+
+
+
+                            <!-- DASHBOARD -->
+
+                            <a
+                                href="/medicare/medical-shop/dashboard"
+                                class="dropdown-item"
+                            >
+
+                                <i
+                                    class="fa-solid fa-table-columns"
+                                ></i>
+
+                                Dashboard
+
+                            </a>
+
+
+
+                            <div class="dropdown-divider"></div>
+
+
+
+                            <!-- LOGOUT -->
+
+                            <a
+                                href="/medicare/medical-shop/logout"
+                                class="dropdown-item med-user-logout"
+                            >
+
+                                <i
+                                    class="fa-solid fa-right-from-bracket"
+                                ></i>
+
+                                Logout
+
+                            </a>
+
+
+                        </div>
+
+                    </div>
+
+
+                <% } else { %>
+
+
+                    <!-- ========================= -->
+                    <!-- LOGGED OUT -->
+                    <!-- ========================= -->
+
+
+                    <!-- REGISTER SHOP -->
+
+                    <a
+                        href="/medicare/medical-shop/register"
+                        class="medical-shop-register"
+                    >
+
+                        <i class="fa-solid fa-store"></i>
+
+                        Register Shop
+
+                    </a>
+
+
+
+                    <!-- SHOP LOGIN -->
+
+                    <a
+                        href="/medicare/medical-shop/login"
+                        class="medical-shop-login"
+                    >
+
+                        <i class="fa-solid fa-shop"></i>
+
+                        Shop Login
+
+                    </a>
+
+
+
+                    <!-- USER LOGIN -->
+
+                    <a
+                        href="/medicare/user/login"
+                        class="med-user-login"
+                    >
+
+                        Login
+
+                    </a>
+
+
+
+                    <!-- USER SIGN UP -->
+
+                    <a
+                        href="/medicare/user/signup"
+                        class="med-user-signup"
+                    >
+
+                        Sign Up
+
+                    </a>
+
+
+                <% } %>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>

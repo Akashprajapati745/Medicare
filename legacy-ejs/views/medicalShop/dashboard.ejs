@@ -1,0 +1,1011 @@
+<% layout("/layouts/boilerplate") %>
+
+
+<!-- =====================================
+     VERIFICATION OVERLAY
+===================================== -->
+
+<div
+    id="shopVerificationOverlay"
+    class="shop-verification-overlay"
+>
+
+    <div class="shop-verification-card">
+
+        <div
+            id="shopVerificationIcon"
+            class="shop-verification-icon"
+        >
+
+            <i class="fa-solid fa-hourglass-half"></i>
+
+        </div>
+
+
+        <h2 id="shopVerificationTitle">
+
+            License Verification Pending
+
+        </h2>
+
+
+        <p id="shopVerificationMessage">
+
+            Your medical shop registration has been
+            submitted successfully and is awaiting
+            admin verification.
+
+        </p>
+
+
+        <div
+            id="shopVerificationCountdown"
+            class="shop-verification-countdown"
+        >
+
+            Please wait for verification.
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<div class="shop-dashboard">
+
+
+    <!-- =====================================
+         HERO
+    ====================================== -->
+
+    <section class="shop-dashboard-hero">
+
+        <div class="shop-dashboard-hero-content">
+
+            <p class="shop-dashboard-eyebrow">
+
+                MEDICARE SHOP DASHBOARD
+
+            </p>
+
+
+            <h1>
+
+                Welcome back,
+                <%= shop.shopName %>
+
+                <span>👋</span>
+
+            </h1>
+
+
+            <p>
+
+                Manage prescription requests and
+                respond to users from one place.
+
+            </p>
+
+        </div>
+
+
+        <div class="shop-dashboard-hero-icon">
+
+            <i class="fa-solid fa-store"></i>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================
+         FEATURES
+    ====================================== -->
+
+    <section class="shop-dashboard-features">
+
+        <div class="shop-dashboard-section-heading">
+
+            <div>
+
+                <span>
+
+                    MEDICARE FEATURES
+
+                </span>
+
+
+                <h2>
+
+                    What would you like to do?
+
+                </h2>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="shop-dashboard-feature-grid">
+
+
+            <!-- =================================
+                 PRESCRIPTION REQUESTS
+            ================================== -->
+
+            <a
+                href="/medicare/medical-shop/prescriptions"
+                class="shop-dashboard-feature-card"
+            >
+
+                <div
+                    class="shop-dashboard-feature-icon blue"
+                >
+
+                    <i
+                        class="fa-solid fa-file-prescription"
+                    ></i>
+
+                </div>
+
+
+                <div
+                    class="shop-dashboard-feature-content"
+                >
+
+                    <h3>
+
+                        Prescription Requests
+
+                    </h3>
+
+
+                    <p>
+
+                        View prescriptions sent to your
+                        medical shop and respond to users.
+
+                    </p>
+
+
+                    <span>
+
+                        <%= pendingPrescriptions.length %>
+
+                        pending request<% if (
+                            pendingPrescriptions.length !== 1
+                        ) { %>s<% } %>
+
+                        <i
+                            class="fa-solid fa-arrow-right"
+                        ></i>
+
+                    </span>
+
+                </div>
+
+            </a>
+
+
+
+            <!-- =================================
+                 RESPONSE HISTORY
+            ================================== -->
+
+            <a
+                href="/medicare/medical-shop/responses"
+                class="shop-dashboard-feature-card"
+            >
+
+                <div
+                    class="shop-dashboard-feature-icon purple"
+                >
+
+                    <i
+                        class="fa-solid fa-clock-rotate-left"
+                    ></i>
+
+                </div>
+
+
+                <div
+                    class="shop-dashboard-feature-content"
+                >
+
+                    <h3>
+
+                        Response History
+
+                    </h3>
+
+
+                    <p>
+
+                        View all prescription responses
+                        submitted by your medical shop.
+
+                    </p>
+
+
+                    <span>
+
+                        <%= responses.length %>
+
+                        response<% if (
+                            responses.length !== 1
+                        ) { %>s<% } %>
+
+                        <i
+                            class="fa-solid fa-arrow-right"
+                        ></i>
+
+                    </span>
+
+                </div>
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================
+         PENDING REQUESTS
+    ====================================== -->
+
+    <section
+        class="shop-dashboard-response-section"
+    >
+
+        <div
+            class="shop-dashboard-section-heading"
+        >
+
+            <div>
+
+                <span>
+
+                    PRESCRIPTION REQUESTS
+
+                </span>
+
+
+                <h2>
+
+                    Pending Requests
+
+                </h2>
+
+            </div>
+
+
+            <% if (
+                pendingPrescriptions.length > 0
+            ) { %>
+
+
+                <a
+                    href="/medicare/medical-shop/prescriptions"
+                    class="shop-dashboard-section-link"
+                >
+
+                    View all
+
+                    <i
+                        class="fa-solid fa-arrow-right"
+                    ></i>
+
+                </a>
+
+
+            <% } %>
+
+        </div>
+
+
+
+        <% if (
+            pendingPrescriptions.length === 0
+        ) { %>
+
+
+            <div class="shop-dashboard-empty">
+
+                <div
+                    class="shop-dashboard-empty-icon"
+                >
+
+                    <i
+                        class="fa-solid fa-circle-check"
+                    ></i>
+
+                </div>
+
+
+                <h3>
+
+                    No pending requests
+
+                </h3>
+
+
+                <p>
+
+                    New prescription requests from users
+                    will appear here.
+
+                </p>
+
+            </div>
+
+
+        <% } else { %>
+
+
+            <div
+                class="shop-dashboard-request-list"
+            >
+
+                <%
+                    const dashboardRequests =
+                        pendingPrescriptions.slice(0, 4);
+                %>
+
+
+                <% for (
+                    let i = 0;
+                    i < dashboardRequests.length;
+                    i++
+                ) {
+
+                    const prescription =
+                        dashboardRequests[i];
+
+                %>
+
+
+                    <div
+                        class="shop-dashboard-request-card"
+                    >
+
+                        <div
+                            class="shop-dashboard-request-icon"
+                        >
+
+                            <i
+                                class="fa-solid fa-file-prescription"
+                            ></i>
+
+                        </div>
+
+
+                        <div
+                            class="shop-dashboard-request-content"
+                        >
+
+                            <h3>
+
+                                <%= prescription.user.username %>
+
+                            </h3>
+
+
+                            <p>
+
+                                <i
+                                    class="fa-solid fa-location-dot"
+                                ></i>
+
+                                <%= prescription.location.city %>
+
+                            </p>
+
+
+                            <small>
+
+                                <i
+                                    class="fa-regular fa-calendar"
+                                ></i>
+
+                                <%= new Date(
+                                    prescription.createdAt
+                                ).toLocaleDateString(
+                                    "en-IN"
+                                ) %>
+
+                            </small>
+
+                        </div>
+
+
+                        <a
+                            href="/medicare/medical-shop/prescriptions/<%= prescription._id %>"
+                            class="shop-dashboard-request-button"
+                        >
+
+                            View
+
+                            <i
+                                class="fa-solid fa-arrow-right"
+                            ></i>
+
+                        </a>
+
+                    </div>
+
+
+                <% } %>
+
+            </div>
+
+
+        <% } %>
+
+    </section>
+
+
+
+    <!-- =====================================
+         SHOP INFORMATION
+    ====================================== -->
+
+    <section
+        class="shop-dashboard-info-section"
+    >
+
+        <div
+            class="shop-dashboard-info-card"
+        >
+
+            <div
+                class="shop-dashboard-info-header"
+            >
+
+                <div
+                    class="shop-dashboard-info-icon"
+                >
+
+                    <i class="fa-solid fa-store"></i>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+
+                        REGISTERED MEDICAL SHOP
+
+                    </span>
+
+
+                    <h2>
+
+                        <%= shop.shopName %>
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+
+            <div
+                class="shop-dashboard-info-grid"
+            >
+
+                <div>
+
+                    <span>
+                        Owner
+                    </span>
+
+
+                    <strong>
+
+                        <%= shop.ownerName %>
+
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Email
+                    </span>
+
+
+                    <strong>
+
+                        <%= shop.email %>
+
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Phone
+                    </span>
+
+
+                    <strong>
+
+                        <%= shop.phone %>
+
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        City
+                    </span>
+
+
+                    <strong>
+
+                        <%= shop.city %>
+
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+</div>
+
+
+
+<!-- =====================================
+     VERIFICATION JAVASCRIPT
+===================================== -->
+
+<script>
+
+
+    // =====================================
+    // GET ELEMENTS
+    // =====================================
+
+    const verificationOverlay =
+        document.getElementById(
+            "shopVerificationOverlay"
+        );
+
+
+    const verificationIcon =
+        document.getElementById(
+            "shopVerificationIcon"
+        );
+
+
+    const verificationTitle =
+        document.getElementById(
+            "shopVerificationTitle"
+        );
+
+
+    const verificationMessage =
+        document.getElementById(
+            "shopVerificationMessage"
+        );
+
+
+    const verificationCountdown =
+        document.getElementById(
+            "shopVerificationCountdown"
+        );
+
+
+
+    // =====================================
+    // SHOW OVERLAY
+    // =====================================
+
+    function showVerificationOverlay() {
+
+        verificationOverlay.classList.add(
+            "show"
+        );
+
+    }
+
+
+
+    // =====================================
+    // HIDE OVERLAY
+    // =====================================
+
+    function hideVerificationOverlay() {
+
+        verificationOverlay.classList.remove(
+            "show"
+        );
+
+    }
+
+
+
+    // =====================================
+    // PENDING STATE
+    // =====================================
+
+    function showPendingState() {
+
+        showVerificationOverlay();
+
+
+        verificationIcon.innerHTML = `
+            <i class="fa-solid fa-hourglass-half"></i>
+        `;
+
+
+        verificationTitle.textContent =
+            "License Verification Pending";
+
+
+        verificationMessage.textContent =
+            "Your medical shop registration has been submitted successfully and is awaiting admin verification.";
+
+
+        verificationCountdown.textContent =
+            "Please wait for admin approval.";
+
+    }
+
+
+
+    // =====================================
+    // APPROVED STATE
+    // =====================================
+
+    function showApprovedState(
+        remainingSeconds
+    ) {
+
+        showVerificationOverlay();
+
+
+        verificationIcon.innerHTML = `
+            <i class="fa-solid fa-circle-check"></i>
+        `;
+
+
+        verificationTitle.textContent =
+            "Verification Completed";
+
+
+        verificationMessage.textContent =
+            "Your verification is completed. Please wait while we enable your medical shop features.";
+
+
+        verificationCountdown.textContent =
+            `Features will be available in ${remainingSeconds} seconds.`;
+
+    }
+
+
+
+    // =====================================
+    // REJECTED STATE
+    // =====================================
+
+    function showRejectedState(
+        remainingSeconds
+    ) {
+
+        showVerificationOverlay();
+
+
+        verificationIcon.innerHTML = `
+            <i class="fa-solid fa-circle-xmark"></i>
+        `;
+
+
+        verificationTitle.textContent =
+            "Medical Shop Rejected";
+
+
+        verificationMessage.textContent =
+            "Your medical shop was rejected. Please try again.";
+
+
+        verificationCountdown.textContent =
+            `You will be logged out in ${remainingSeconds} seconds.`;
+
+    }
+
+
+
+    // =====================================
+    // REJECTION TIMER
+    // =====================================
+
+    let rejectionTimerStarted =
+        false;
+
+
+    let rejectionSeconds =
+        10;
+
+
+    // =====================================
+    // START REJECTION COUNTDOWN
+    // =====================================
+
+    function startRejectionCountdown() {
+
+        if (
+            rejectionTimerStarted
+        ) {
+
+            return;
+
+        }
+
+
+        rejectionTimerStarted =
+            true;
+
+
+        rejectionSeconds =
+            10;
+
+
+        showRejectedState(
+            rejectionSeconds
+        );
+
+
+        const timer =
+            setInterval(
+                async () => {
+
+                    rejectionSeconds--;
+
+
+                    if (
+                        rejectionSeconds > 0
+                    ) {
+
+                        verificationCountdown.textContent =
+                            `You will be logged out in ${rejectionSeconds} seconds.`;
+
+                    }
+
+
+                    if (
+                        rejectionSeconds <= 0
+                    ) {
+
+                        clearInterval(
+                            timer
+                        );
+
+
+                        try {
+
+                            const response =
+                                await fetch(
+                                    "/medicare/medical-shop/complete-rejection",
+                                    {
+                                        method:
+                                            "POST"
+                                    }
+                                );
+
+
+                            const data =
+                                await response.json();
+
+
+                            window.location.href =
+                                data.redirect;
+
+                        }
+                        catch (error) {
+
+                            console.error(
+                                "Rejection completion error:",
+                                error
+                            );
+
+                        }
+
+                    }
+
+                },
+
+                1000
+            );
+
+    }
+
+
+
+    // =====================================
+    // CHECK VERIFICATION STATUS
+    // =====================================
+
+    async function checkVerificationStatus() {
+
+        try {
+
+            const response =
+                await fetch(
+                    "/medicare/medical-shop/verification-status"
+                );
+
+
+            const data =
+                await response.json();
+
+
+
+            // =================================
+            // SHOP DELETED
+            // =================================
+
+            if (
+                data.status ===
+                "deleted"
+            ) {
+
+                window.location.href =
+                    "/medicare?shopRejected=1";
+
+                return;
+
+            }
+
+
+
+            // =================================
+            // PENDING
+            // =================================
+
+            if (
+                data.status ===
+                "pending"
+            ) {
+
+                showPendingState();
+
+                return;
+
+            }
+
+
+
+            // =================================
+            // REJECTED
+            // =================================
+
+            if (
+                data.status ===
+                "rejected"
+            ) {
+
+                startRejectionCountdown();
+
+                return;
+
+            }
+
+
+
+            // =================================
+            // APPROVED
+            // =================================
+
+            if (
+                data.status ===
+                "approved"
+            ) {
+
+                const availableAt =
+                    data.featuresAvailableAt
+                        ? new Date(
+                            data.featuresAvailableAt
+                        ).getTime()
+                        : Date.now();
+
+
+                const currentTime =
+                    Date.now();
+
+
+                const remainingSeconds =
+                    Math.max(
+                        0,
+                        Math.ceil(
+                            (
+                                availableAt -
+                                currentTime
+                            ) / 1000
+                        )
+                    );
+
+
+
+                // ==============================
+                // STILL WAITING
+                // ==============================
+
+                if (
+                    remainingSeconds > 0
+                ) {
+
+                    showApprovedState(
+                        remainingSeconds
+                    );
+
+                    return;
+
+                }
+
+
+
+                // ==============================
+                // FEATURES AVAILABLE
+                // ==============================
+
+                hideVerificationOverlay();
+
+
+                return;
+
+            }
+
+        }
+        catch (error) {
+
+            console.error(
+                "Verification status error:",
+                error
+            );
+
+        }
+
+    }
+
+
+
+    // =====================================
+    // INITIAL CHECK
+    // =====================================
+
+    checkVerificationStatus();
+
+
+
+    // =====================================
+    // CHECK EVERY SECOND
+    // =====================================
+
+    setInterval(
+        checkVerificationStatus,
+        1000
+    );
+
+
+</script>

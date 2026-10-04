@@ -1,0 +1,324 @@
+<% layout("/layouts/boilerplate") %>
+
+
+<div class="prescription-upload-page">
+
+
+    <!-- =====================================
+         PAGE HEADER
+    ====================================== -->
+
+    <section class="prescription-upload-header">
+
+        <span class="prescription-upload-eyebrow">
+            MEDICARE PRESCRIPTION
+        </span>
+
+        <h1>
+            Upload Your Prescription
+        </h1>
+
+        <p>
+            Upload a clear image of your prescription
+            and provide your location so we can find
+            medical shops near you.
+        </p>
+
+    </section>
+
+
+
+    <!-- =====================================
+         UPLOAD FORM CARD
+    ====================================== -->
+
+    <section class="prescription-upload-card">
+
+
+        <form
+            action="/medicare/user/prescription/upload"
+            method="POST"
+            enctype="multipart/form-data"
+        >
+
+
+            <!-- =====================================
+                 PRESCRIPTION IMAGE
+            ====================================== -->
+
+            <div class="prescription-form-group">
+
+                <label for="prescription">
+                    Prescription Image
+                </label>
+
+
+                <div class="prescription-file-box">
+
+                    <div class="prescription-file-icon">
+
+                        <i class="fa-solid fa-file-prescription"></i>
+
+                    </div>
+
+
+                    <div class="prescription-file-content">
+
+                        <h3>
+                            Upload prescription
+                        </h3>
+
+                        <p>
+                            Select a clear image of your
+                            prescription.
+                        </p>
+
+                    </div>
+
+
+                    <input
+                        type="file"
+                        id="prescription"
+                        name="prescription"
+                        accept="image/*"
+                        required
+                    >
+
+                </div>
+
+
+                <small>
+                    JPG, JPEG or PNG files only. Maximum file size: 5 MB.
+                </small>
+
+            </div>
+
+
+
+            <!-- =====================================
+                 CITY
+            ====================================== -->
+
+            <div class="prescription-form-group">
+
+                <label for="city">
+                    City
+                </label>
+
+                <input
+                    type="text"
+                    id="city"
+                    name="city"
+                    placeholder="Enter your city"
+                    required
+                >
+
+                <small>
+                    Your prescription will be sent to
+                    medical shops in this city.
+                </small>
+
+            </div>
+
+
+
+            <!-- =====================================
+                 CURRENT LOCATION
+            ====================================== -->
+
+            <div class="prescription-location-section">
+
+
+                <div class="prescription-location-header">
+
+                    <div class="prescription-location-icon">
+
+                        <i class="fa-solid fa-location-dot"></i>
+
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            Use your current location
+                        </h3>
+
+                        <p>
+                            This helps MEDICARE find
+                            relevant medical shops near you.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <button
+                    type="button"
+                    class="prescription-location-btn"
+                    id="getLocationBtn"
+                >
+
+                    <i class="fa-solid fa-crosshairs"></i>
+
+                    Use Current Location
+
+                </button>
+
+
+
+                <!-- Hidden coordinates -->
+
+                <input
+                    type="hidden"
+                    name="latitude"
+                    id="latitude"
+                >
+
+                <input
+                    type="hidden"
+                    name="longitude"
+                    id="longitude"
+                >
+
+            </div>
+
+
+
+            <!-- =====================================
+                 INFORMATION
+            ====================================== -->
+
+            <div class="prescription-upload-note">
+
+                <i class="fa-solid fa-shield-heart"></i>
+
+                <p>
+                    Your prescription will only be used
+                    to identify medicines and find suitable
+                    medical shops in your selected location.
+                </p>
+
+            </div>
+
+
+
+            <!-- =====================================
+                 SUBMIT
+            ====================================== -->
+
+            <button
+                type="submit"
+                class="prescription-submit-btn"
+            >
+
+                <i class="fa-solid fa-paper-plane"></i>
+
+                Find Available Medical Shops
+
+            </button>
+
+
+        </form>
+
+
+    </section>
+
+
+
+    <!-- =====================================
+         BACK TO DASHBOARD
+    ====================================== -->
+
+    <div class="prescription-back">
+
+        <a
+            href="/medicare/user/dashboard"
+        >
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            Back to Dashboard
+
+        </a>
+
+    </div>
+
+
+</div>
+
+
+
+<!-- =====================================
+     LOCATION SCRIPT
+====================================== -->
+
+<script>
+
+    const getLocationBtn =
+        document.getElementById("getLocationBtn");
+
+    getLocationBtn.addEventListener(
+        "click",
+        () => {
+
+            if (!navigator.geolocation) {
+
+                alert(
+                    "Geolocation is not supported by your browser."
+                );
+
+                return;
+            }
+
+
+            getLocationBtn.innerHTML =
+                '<i class="fa-solid fa-spinner fa-spin"></i> Getting Location...';
+
+
+            navigator.geolocation.getCurrentPosition(
+
+                (position) => {
+
+                    const latitude =
+                        position.coords.latitude;
+
+                    const longitude =
+                        position.coords.longitude;
+
+
+                    document.getElementById(
+                        "latitude"
+                    ).value = latitude;
+
+
+                    document.getElementById(
+                        "longitude"
+                    ).value = longitude;
+
+
+                    getLocationBtn.innerHTML =
+                        '<i class="fa-solid fa-circle-check"></i> Location Selected';
+
+                },
+
+
+                () => {
+
+                    getLocationBtn.innerHTML =
+                        '<i class="fa-solid fa-crosshairs"></i> Use Current Location';
+
+                    alert(
+                        "Unable to get your current location."
+                    );
+
+                }
+
+            );
+
+        }
+    );
+
+</script>
